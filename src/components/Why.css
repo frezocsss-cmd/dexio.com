@@ -1,0 +1,265 @@
+.why__head {
+  display: grid;
+  gap: 18px;
+  max-width: 820px;
+  margin-bottom: clamp(50px, 7vw, 84px);
+}
+
+.why__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(40px, 7vw, 100px);
+  align-items: center;
+}
+
+.why__visual {
+  width: 100%;
+}
+
+.why__orbit {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  --radius: 190px;
+  background: radial-gradient(circle at center, rgba(57, 255, 20, 0.075), transparent 62%);
+}
+
+.why__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--line-soft);
+}
+
+.why__ring--outer {
+  inset: 6%;
+  border-color: rgba(57, 255, 20, 0.16);
+}
+
+.why__ring--inner {
+  inset: 24%;
+  border-style: dashed;
+  border-color: rgba(57, 255, 20, 0.12);
+  animation: why-spin 50s linear infinite;
+}
+
+.why__crosshair {
+  position: absolute;
+  inset: 6%;
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.why__crosshair::before,
+.why__crosshair::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.why__crosshair::before { top: 32%; }
+.why__crosshair::after { bottom: 32%; }
+
+.why__core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border: 1px solid rgba(57, 255, 20, 0.45);
+  border-radius: 50%;
+  background: rgba(5, 8, 5, 0.92);
+  box-shadow: 0 0 50px -10px rgba(57, 255, 20, 0.35), inset 0 0 30px -12px rgba(57, 255, 20, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.why__node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle)));
+  transition: filter 0.5s var(--ease);
+}
+
+.why__node-dot {
+  width: 9px;
+  height: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: var(--bg);
+  transition: background 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease), transform 0.45s var(--ease);
+}
+
+.why__node-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--dim);
+  transition: color 0.45s var(--ease);
+}
+
+.why__node.is-active .why__node-dot {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 16px 4px rgba(57, 255, 20, 0.5);
+  transform: scale(1.35);
+}
+
+.why__node.is-active .why__node-label {
+  color: var(--green);
+}
+
+.why__coordinate {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--dim);
+}
+
+@keyframes why-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Principle list ---------- */
+
+.why__list {
+  display: grid;
+}
+
+.why__item {
+  display: grid;
+  grid-template-columns: 30px 44px minmax(0, 1fr) 20px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  padding: 22px 12px 22px 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  background: none;
+  text-align: left;
+  color: inherit;
+  transition: padding-left 0.45s var(--ease), background 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+
+.why__item:last-child {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.why__item:hover,
+.why__item.is-active {
+  padding-left: 14px;
+  border-color: var(--line);
+  background: linear-gradient(90deg, rgba(57, 255, 20, 0.045), transparent 70%);
+}
+
+.why__item-num {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  transition: color 0.4s var(--ease);
+}
+
+.why__item.is-active .why__item-num {
+  color: var(--green);
+}
+
+.why__item-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-soft);
+  color: var(--muted);
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.why__item.is-active .why__item-icon {
+  color: var(--green);
+  border-color: var(--line);
+  transform: rotate(-8deg);
+}
+
+.why__item-text {
+  display: grid;
+  gap: 5px;
+}
+
+.why__item-title {
+  font-size: clamp(16px, 1.6vw, 19px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  transition: color 0.4s var(--ease);
+}
+
+.why__item.is-active .why__item-title {
+  color: var(--green);
+}
+
+.why__item-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.why__item-arrow {
+  color: var(--dim);
+  transition: color 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.why__item.is-active .why__item-arrow {
+  color: var(--green);
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 1000px) {
+  .why__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .why__orbit {
+    max-width: 420px;
+    --radius: 152px;
+  }
+}
+
+@media (max-width: 560px) {
+  .why__orbit {
+    max-width: 300px;
+    --radius: 106px;
+  }
+
+  .why__core {
+    width: 78px;
+    height: 78px;
+  }
+
+  .why__node-label {
+    display: none;
+  }
+
+  .why__node {
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle)));
+  }
+
+  .why__item {
+    grid-template-columns: 24px 40px minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 18px;
+  }
+
+  .why__item-arrow {
+    display: none;
+  }
+}

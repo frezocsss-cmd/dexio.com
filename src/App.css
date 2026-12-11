@@ -1,0 +1,8 @@
+#root {
+  isolation: isolate;
+  overflow: clip;
+}
+
+main {
+  display: block;
+}

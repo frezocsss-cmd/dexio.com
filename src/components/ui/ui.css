@@ -1,0 +1,138 @@
+/* ---------- Logo ---------- */
+
+.dexio-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.dexio-mark {
+  flex: none;
+  filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.25));
+}
+
+.dexio-logo__word {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: currentColor;
+}
+
+.dexio-logo--mono {
+  color: var(--white);
+}
+
+.dexio-logo--mono .dexio-mark {
+  filter: none;
+}
+
+.dexio-logo--inverse {
+  color: #080b08;
+}
+
+.dexio-logo--inverse .dexio-mark {
+  filter: none;
+}
+
+/* ---------- Magnetic wrapper ---------- */
+
+.magnetic {
+  display: inline-flex;
+  will-change: transform;
+}
+
+.magnetic__inner {
+  display: inline-flex;
+  will-change: transform;
+}
+
+/* ---------- Custom cursor ---------- */
+
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor [data-cursor='hover'] {
+  cursor: none !important;
+}
+
+.has-custom-cursor input,
+.has-custom-cursor textarea,
+.has-custom-cursor select {
+  cursor: auto !important;
+}
+
+.cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-layer.is-visible {
+  opacity: 1;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cursor-dot {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: var(--green);
+}
+
+.cursor-ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid rgba(57, 255, 20, 0.65);
+  transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.cursor-layer.is-active .cursor-ring {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgba(57, 255, 20, 0.12);
+  border-color: rgba(57, 255, 20, 0.3);
+}
+
+/* ---------- Scroll progress ---------- */
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 1200;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--green-deep), var(--green));
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.75);
+}
+
+/* ---------- Particles ---------- */
+
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
