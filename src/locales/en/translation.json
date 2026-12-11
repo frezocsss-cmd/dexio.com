@@ -1,0 +1,220 @@
+{
+  "common": { "close": "Close" },
+  "meta": {
+    "title": "DEXIO — We Build Digital Futures",
+    "description": "DEXIO is a technology-driven creative team building powerful digital experiences, intelligent software and innovative solutions that move businesses forward."
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "projects": "Projects",
+    "process": "Process",
+    "contact": "Contact",
+    "cta": "Let's Talk",
+    "language": "Language",
+    "primary": "Primary navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "slogan": "CREATE. IMPROVE. REPEAT."
+  },
+  "hero": {
+    "eyebrow": "Creative technology studio",
+    "slogan": "Create. Improve. Repeat.",
+    "line1": "WE BUILD",
+    "line2": "DIGITAL",
+    "line3": "FUTURES.",
+    "description": "We create powerful digital experiences, intelligent software and innovative solutions that move businesses forward.",
+    "ctaWork": "Explore Our Work",
+    "ctaProject": "Start a Project",
+    "note1": "Independent digital team",
+    "note2": "Built for what's next",
+    "fig": "FIG. 01",
+    "core": "DEXIO CORE",
+    "structure": "STRUCTURE / MOTION",
+    "scroll": "Scroll to explore"
+  },
+  "brand": {
+    "eyebrow": "01 / Brand identity",
+    "title1": "A MARK BUILT TO",
+    "title2": "BE SEEN.",
+    "description": "Structure and motion in one form. The DEXIO system is minimal, precise and unmistakable at any scale.",
+    "primary": "Primary wordmark",
+    "lockup": "1X / FULL LOCKUP",
+    "symbol": "Symbol only",
+    "icon": "ICON",
+    "mono": "Monochrome",
+    "flat": "1C / FLAT",
+    "colour": "Colour system",
+    "colourNote": "Five tones. One signal.",
+    "typography": "Typography",
+    "creativeTech": "CREATIVE TECHNOLOGY",
+    "colours": {
+      "signal": "Signal Green",
+      "base": "Base",
+      "deep": "Deep",
+      "graphite": "Graphite",
+      "pure": "Pure"
+    },
+    "weights": {
+      "light": "Light",
+      "regular": "Regular",
+      "semibold": "Semibold",
+      "extrabold": "ExtraBold"
+    }
+  },
+  "about": {
+    "eyebrow": "02 / About DEXIO",
+    "title1": "WE TURN IDEAS INTO",
+    "title2": "REALITY.",
+    "description": "DEXIO is a technology-driven creative team focused on building digital products that make a difference.",
+    "body": "We work at the intersection of design and engineering — shaping concepts, systems and interfaces into software that feels considered, performs beautifully and stands the test of time.",
+    "cta": "See How We Work",
+    "signature": "CREATE. IMPROVE. REPEAT.",
+    "capabilities": [
+      { "title": "Digital Innovation", "text": "Ideas translated into products with purpose." },
+      { "title": "Creative Development", "text": "Engineering and craft working as one." },
+      { "title": "Modern Technologies", "text": "The right stack for the problem at hand." },
+      { "title": "User-focused Experiences", "text": "Every decision starts with the people using it." }
+    ]
+  },
+  "services": {
+    "eyebrow": "03 / Services",
+    "title1": "WHAT WE",
+    "title2": "DO BEST.",
+    "description": "From first sketch to final deploy, we bring design, engineering and strategy together in one focused team.",
+    "count": "06 disciplines",
+    "team": "One integrated team",
+    "capability": "Capability",
+    "items": [
+      { "title": "Mobile Apps & Games", "text": "Native-feeling applications and immersive games engineered for performance on every screen." },
+      { "title": "Desktop Software", "text": "Powerful, reliable desktop tools built for complex workflows and demanding users." },
+      { "title": "Digital Solutions", "text": "End-to-end digital systems that simplify operations and unlock new possibilities." },
+      { "title": "Web Development", "text": "Fast, accessible websites and web platforms built to scale with your ambition." },
+      { "title": "UI/UX Design", "text": "Clear, expressive interfaces shaped by research, systems thinking and craft." },
+      { "title": "Custom Software Development", "text": "Bespoke software designed around the way your business actually works." }
+    ]
+  },
+  "projects": {
+    "eyebrow": "04 / Featured concepts",
+    "title1": "SELECTED",
+    "title2": "WORK.",
+    "description": "A look at the kind of thinking we bring to every build. These are illustrative concept studies — not client projects.",
+    "view": "View Concept",
+    "disclaimer": "Illustrative concept study created for this portfolio showcase. It is not completed client work.",
+    "similar": "Start a Similar Project",
+    "art": {
+      "balance": "Balance",
+      "performance": "PERFORMANCE / OVERVIEW",
+      "atlas": "ATLAS / SYSTEM MAP",
+      "pulse": "PULSE / DIGITAL SYSTEM"
+    },
+    "items": [
+      {
+        "title": "NEXUS",
+        "category": "Mobile product / concept",
+        "description": "A conceptual finance app focused on clarity, speed and a feeling of complete control.",
+        "tags": ["Product design", "React Native", "Motion"]
+      },
+      {
+        "title": "ORBIT",
+        "category": "Desktop software / concept",
+        "description": "An analytics workspace concept that turns dense data into an interface you can read at a glance.",
+        "tags": ["Desktop", "Data visualisation", "TypeScript"]
+      },
+      {
+        "title": "ATLAS",
+        "category": "Web experience / concept",
+        "description": "An exploratory web platform concept built around connected systems and spatial navigation.",
+        "tags": ["WebGL", "Frontend", "Design system"]
+      },
+      {
+        "title": "PULSE",
+        "category": "Digital solutions / concept",
+        "description": "A visual identity and digital system study exploring rhythm, signal and responsive motion.",
+        "tags": ["Brand system", "UI/UX", "Prototype"]
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "05 / Our process",
+    "title1": "HOW WE MOVE",
+    "title2": "FORWARD.",
+    "description": "A clear path from first conversation to a product in the hands of real people.",
+    "steps": [
+      { "title": "Discover", "text": "We listen, research and ask the right questions. Every good solution starts with a clear understanding of the problem." },
+      { "title": "Strategy", "text": "We map the terrain, define priorities and shape a plan that connects business goals with real user needs." },
+      { "title": "Design", "text": "We turn direction into interfaces — systems, prototypes and details that make the product feel inevitable." },
+      { "title": "Development", "text": "We build with modern technologies, disciplined engineering and continuous validation at every stage." },
+      { "title": "Launch", "text": "We ship, measure and refine. Launch is a beginning, not an ending — improvement never stops." }
+    ]
+  },
+  "why": {
+    "eyebrow": "06 / Why DEXIO",
+    "title1": "THE DIFFERENCE IS",
+    "title2": "IN THE DETAILS.",
+    "items": [
+      { "title": "Modern technologies", "text": "Current tools, chosen deliberately and used properly." },
+      { "title": "Creative thinking", "text": "Original ideas backed by practical, focused execution." },
+      { "title": "Performance", "text": "Fast by design — from first paint to final interaction." },
+      { "title": "Quality", "text": "Details that hold up under close inspection." },
+      { "title": "User experience", "text": "Intuitive, accessible and genuinely enjoyable to use." },
+      { "title": "Continuous improvement", "text": "We iterate, measure and make it better again." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "07 / Contact",
+    "title1": "LET'S BUILD SOMETHING",
+    "title2": "GREAT.",
+    "description": "Tell us what you have in mind. We'll bring the thinking, the craft and the code.",
+    "emailLabel": "Email",
+    "locationLabel": "Location",
+    "location": "Remote — working worldwide",
+    "placeholderNote": "Contact details shown are placeholders.",
+    "slogan": "CREATE. IMPROVE. REPEAT.",
+    "formHead": "PROJECT INQUIRY / 01",
+    "name": "Name",
+    "email": "Email",
+    "projectType": "Project type",
+    "message": "Message",
+    "namePlaceholder": "Your name",
+    "emailPlaceholder": "you@company.com",
+    "selectPlaceholder": "Select a discipline",
+    "messagePlaceholder": "Tell us about the idea, the challenge or the goal...",
+    "types": [
+      "Web Development",
+      "Mobile App & Game",
+      "Desktop Software",
+      "UI/UX Design",
+      "Digital Solutions",
+      "Custom Software Development",
+      "Something else"
+    ],
+    "send": "Send Message",
+    "hint": "No backend connected — frontend demo",
+    "errors": {
+      "name": "Please enter your name.",
+      "emailEmpty": "Please enter your email.",
+      "emailInvalid": "Please enter a valid email address.",
+      "type": "Please choose a project type.",
+      "messageEmpty": "Please tell us about your project.",
+      "messageShort": "A little more detail helps — at least 12 characters."
+    },
+    "success": {
+      "title": "Form validated.",
+      "body": "This is a frontend demo — no message was sent. Connect an endpoint at the marked integration point in"
+    }
+  },
+  "footer": {
+    "slogan": "CREATE. IMPROVE. REPEAT.",
+    "note": "An independent creative technology team building digital products with purpose.",
+    "navigate": "Navigate",
+    "touch": "Get in touch",
+    "start": "Start a project",
+    "placeholderNote": "Contact details shown are placeholders.",
+    "copyright": "All rights reserved.",
+    "conceptNote": "Concept showcase — no client work implied.",
+    "backToTop": "Back to top",
+    "socialPlaceholder": "placeholder link"
+  }
+}

@@ -1,5 +1,5 @@
 /** Original geometric artwork used as honest placeholders for portfolio concepts. */
-export default function ProjectArt({ variant, className = '' }) {
+export default function ProjectArt({ variant, className = '', labels = {} }) {
   const common = {
     className: `project-art ${className}`,
     viewBox: '0 0 800 500',
@@ -28,7 +28,7 @@ export default function ProjectArt({ variant, className = '' }) {
           <rect x="0" y="0" width="200" height="420" rx="26" fill="#0b100b" stroke="#39ff14" strokeOpacity="0.45" />
           <rect x="12" y="12" width="176" height="396" rx="18" fill="#080c08" stroke="#ffffff" strokeOpacity="0.09" />
           <rect x="78" y="22" width="44" height="5" rx="2.5" fill="#ffffff" fillOpacity="0.18" />
-          <text x="28" y="76" fill="#ffffff" fillOpacity="0.85" fontSize="15" fontFamily="Sora, sans-serif" fontWeight="600">Balance</text>
+          <text x="28" y="76" fill="#ffffff" fillOpacity="0.85" fontSize="15" fontFamily="Sora, sans-serif" fontWeight="600">{labels.balance ?? ''}</text>
           <text x="28" y="108" fill="#39ff14" fontSize="30" fontFamily="Sora, sans-serif" fontWeight="700">24,890</text>
           <path d="M28 160H172" stroke="#ffffff" strokeOpacity="0.08" />
           <path d="M28 250L68 220L98 238L138 185L172 198" fill="none" stroke="#39ff14" strokeWidth="2.5" />
@@ -70,7 +70,7 @@ export default function ProjectArt({ variant, className = '' }) {
         <g fill="#39ff14" fontFamily="Sora, sans-serif" fontSize="22" fontWeight="700">
           <text x="238" y="185">84%</text><text x="396" y="185">12.4k</text><text x="554" y="185">0.9s</text>
         </g>
-        <text x="220" y="252" fill="#ffffff" fillOpacity="0.3" fontSize="9" fontFamily="Sora, sans-serif" letterSpacing="2">PERFORMANCE / OVERVIEW</text>
+        <text x="220" y="252" fill="#ffffff" fillOpacity="0.3" fontSize="9" fontFamily="Sora, sans-serif" letterSpacing="2">{labels.performance ?? ''}</text>
         <g>
           {[40, 68, 54, 92, 74, 110, 88, 126, 102, 140, 120, 160].map((h, i) => (
             <rect key={i} x={228 + i * 38} y={410 - h} width="18" height={h} fill="#39ff14" fillOpacity={0.18 + i * 0.045} />
@@ -103,7 +103,7 @@ export default function ProjectArt({ variant, className = '' }) {
           <path d="M400 65L530 122L586 250L530 378L400 435L268 378L214 250L268 122Z" />
         </g>
         <g fontFamily="Sora, sans-serif" fill="#ffffff" fillOpacity="0.3" fontSize="10" letterSpacing="2">
-          <text x="40" y="60">ATLAS / SYSTEM MAP</text>
+          <text x="40" y="60">{labels.atlas ?? ''}</text>
           <text x="40" y="460">N 51.5 / E 0.12</text>
         </g>
         <circle cx="400" cy="250" r="18" fill="#39ff14" fillOpacity="0.08" stroke="#39ff14" strokeOpacity="0.6" />
@@ -123,8 +123,8 @@ export default function ProjectArt({ variant, className = '' }) {
         <circle cx="620" cy="150" r="54" /><circle cx="620" cy="150" r="86" strokeDasharray="4 8" />
       </g>
       <g fontFamily="Sora, sans-serif" fill="#ffffff" fillOpacity="0.35" fontSize="10" letterSpacing="3">
-        <text x="62" y="72">PULSE / DIGITAL SYSTEM</text>
-        <text x="62" y="455">CREATE. IMPROVE. REPEAT.</text>
+        <text x="62" y="72">{labels.pulse ?? ''}</text>
+        <text x="62" y="455">{labels.slogan ?? ''}</text>
       </g>
     </svg>
   )

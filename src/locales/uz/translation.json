@@ -1,0 +1,220 @@
+{
+  "common": { "close": "Yopish" },
+  "meta": {
+    "title": "DEXIO — Biz raqamli kelajakni quramiz",
+    "description": "DEXIO — kuchli raqamli tajribalar, aqlli dasturiy ta'minot va biznesni oldinga siljitadigan innovatsion yechimlar yaratadigan texnologiyaga yo'naltirilgan ijodiy jamoa."
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "about": "Biz haqimizda",
+    "services": "Xizmatlar",
+    "projects": "Loyihalar",
+    "process": "Jarayon",
+    "contact": "Aloqa",
+    "cta": "Keling, gaplashamiz",
+    "language": "Til",
+    "primary": "Asosiy navigatsiya",
+    "openMenu": "Menyny ochish",
+    "closeMenu": "Menyny yopish",
+    "slogan": "YARAT. YAXSHILA. TAKRORLA."
+  },
+  "hero": {
+    "eyebrow": "Ijodiy texnologiya studiyasi",
+    "slogan": "Yarat. Yaxshila. Takrorla.",
+    "line1": "BIZ QURAMIZ",
+    "line2": "RAQAMLI",
+    "line3": "KELAJAKNI.",
+    "description": "Biz kuchli raqamli tajribalar, aqlli dasturiy ta'minot va biznesni oldinga siljitadigan innovatsion yechimlarni yaratamiz.",
+    "ctaWork": "Ishlarimizni ko'rish",
+    "ctaProject": "Loyiha boshlash",
+    "note1": "Mustaqil raqamli jamoa",
+    "note2": "Kelajak uchun yaratilgan",
+    "fig": "FIG. 01",
+    "core": "DEXIO CORE",
+    "structure": "TUZILMA / HARAKAT",
+    "scroll": "Pastga o'rganish uchun"
+  },
+  "brand": {
+    "eyebrow": "01 / Brend identiteti",
+    "title1": "TANIB OLINADIGAN",
+    "title2": "BELGI.",
+    "description": "Tuzilma va harakat bitta shaklda. DEXIO tizimi minimal, aniq va har qanday o'lchamda darhol tanib olinadi.",
+    "primary": "Asosiy logotip",
+    "lockup": "1X / TO'LIQ BIRLASHMA",
+    "symbol": "Faqat belgi",
+    "icon": "IKONKA",
+    "mono": "Monoxrom",
+    "flat": "1C / TEKIS",
+    "colour": "Rang tizimi",
+    "colourNote": "Besh ohang. Bitta signal.",
+    "typography": "Tipografiya",
+    "creativeTech": "IJODIY TEXNOLOGIYA",
+    "colours": {
+      "signal": "Signal yashili",
+      "base": "Asosiy",
+      "deep": "To'q",
+      "graphite": "Grafit",
+      "pure": "Oq"
+    },
+    "weights": {
+      "light": "Yengil",
+      "regular": "Oddiy",
+      "semibold": "Yarim qalin",
+      "extrabold": "Juda qalin"
+    }
+  },
+  "about": {
+    "eyebrow": "02 / DEXIO haqida",
+    "title1": "G'OYALARNI",
+    "title2": "HAQIQATGA AYLANTIRAMIZ.",
+    "description": "DEXIO — farq yaratadigan raqamli mahsulotlarni yaratishga e'tibor qaratadigan, texnologiyaga yo'naltirilgan ijodiy jamoa.",
+    "body": "Biz dizayn va muhandislik kesishmasida ishlaymiz — kontseptsiyalar, tizimlar va interfeyslarni o'ylangan, muammosiz ishlaydigan va vaqt sinoviga dosh beradigan dasturiy mahsulotlarga aylantiramiz.",
+    "cta": "Qanday ishlashimizni ko'rish",
+    "signature": "YARAT. YAXSHILA. TAKRORLA.",
+    "capabilities": [
+      { "title": "Raqamli innovatsiya", "text": "G'oyalar maqsadli mahsulotlarga aylanadi." },
+      { "title": "Ijodiy ishlab chiqish", "text": "Muhandislik va hunar yagona bo'lib ishlaydi." },
+      { "title": "Zamonaviy texnologiyalar", "text": "Muammoga mos keladigan to'g'ri texnologiyalar to'plami." },
+      { "title": "Foydalanuvchiga yo'naltirilgan tajribalar", "text": "Har bir qaror foydalanuvchidan boshlanadi." }
+    ]
+  },
+  "services": {
+    "eyebrow": "03 / Xizmatlar",
+    "title1": "BIZ NIMANI",
+    "title2": "YAXSHI QILAMIZ.",
+    "description": "Birinchi eskizdan yakuniy ishga tushirishgacha dizayn, muhandislik va strategiyani bitta jamoada birlashtiramiz.",
+    "count": "06 yo'nalish",
+    "team": "Yagona integratsiyalashgan jamoa",
+    "capability": "Imkoniyat",
+    "items": [
+      { "title": "Mobil ilovalar va o'yinlar", "text": "Har qanday ekranda muammosiz ishlaydigan ilovalar va ta'sirchan o'yinlar." },
+      { "title": "Ish stoli dasturlari", "text": "Murakkab ish jarayonlari va talabchan foydalanuvchilar uchun kuchli, ishonchli vositalar." },
+      { "title": "Raqamli yechimlar", "text": "Operatsiyalarni soddalashtiradigan va yangi imkoniyatlar ochadigan yaxlit raqamli tizimlar." },
+      { "title": "Veb ishlab chiqish", "text": "Ambisiyangiz bilan birga o'sadigan tez, qulay veb-sayt va platformalar." },
+      { "title": "UI/UX dizayn", "text": "Tadqiqot, tizimli fikrlash va mahorat asosida shakllangan aniq, ifodali interfeyslar." },
+      { "title": "Maxsus dasturiy ta'minot", "text": "Biznesingizning haqiqiy ish uslubiga moslashtirilgan dasturiy mahsulotlar." }
+    ]
+  },
+  "projects": {
+    "eyebrow": "04 / Tanlangan kontseptsiyalar",
+    "title1": "TANLANGAN",
+    "title2": "ISHLAR.",
+    "description": "Har bir ishga olib keladigan fikrlash uslubimizga nazar. Bu namunaviy kontseptsiya tadqiqotlari — mijoz loyihalari emas.",
+    "view": "Kontseptsiyani ko'rish",
+    "disclaimer": "Ushbu portfel ko'rgazmasi uchun yaratilgan namunaviy kontseptsiya. Bu yakunlangan mijoz ishi emas.",
+    "similar": "Shunga o'xshash loyiha boshlash",
+    "art": {
+      "balance": "Balans",
+      "performance": "ISHLASH / KO'RIB CHIQISH",
+      "atlas": "ATLAS / TIZIM XARITASI",
+      "pulse": "PULSE / RAQAMLI TIZIM"
+    },
+    "items": [
+      {
+        "title": "NEXUS",
+        "category": "Mobil mahsulot / kontseptsiya",
+        "description": "Aniqlik, tezlik va to'liq nazorat hissiga e'tibor qaratgan kontseptual moliya ilovasi.",
+        "tags": ["Mahsulot dizayni", "React Native", "Harakat"]
+      },
+      {
+        "title": "ORBIT",
+        "category": "Ish stoli dasturi / kontseptsiya",
+        "description": "Zich ma'lumotlarni bir qarashda o'qib bo'ladigan interfeysga aylantiradigan analitika ish maydoni kontseptsiyasi.",
+        "tags": ["Ish stoli", "Ma'lumotlarni vizualizatsiya qilish", "TypeScript"]
+      },
+      {
+        "title": "ATLAS",
+        "category": "Veb tajriba / kontseptsiya",
+        "description": "Bog'langan tizimlar va fazoviy navigatsiya atrofida qurilgan izlanuvchan veb-platforma kontseptsiyasi.",
+        "tags": ["WebGL", "Frontend", "Dizayn tizimi"]
+      },
+      {
+        "title": "PULSE",
+        "category": "Raqamli yechimlar / kontseptsiya",
+        "description": "Ritm, signal va mos harakatni o'rganuvchi vizual identitet va raqamli tizim tadqiqoti.",
+        "tags": ["Brend tizimi", "UI/UX", "Prototip"]
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "05 / Jarayonimiz",
+    "title1": "QANDAY O'ZGARAMIZ",
+    "title2": "OLDINGA.",
+    "description": "Birinchi suhbatdan haqiqiy foydalanuvchilar qo'lidagi mahsulotgacha bo'lgan aniq yo'l.",
+    "steps": [
+      { "title": "Kashf qilish", "text": "Biz tinglaymiz, tadqiq qilamiz va to'g'ri savollarni beramiz. Har qanday yaxshi yechim muammoni aniq tushunishdan boshlanadi." },
+      { "title": "Strategiya", "text": "Biz vaziyatni xaritaga tushiramiz, ustuvorliklarni belgilaymiz va biznes maqsadlarini haqiqiy foydalanuvchi ehtiyojlari bilan bog'laydigan reja tuzamiz." },
+      { "title": "Dizayn", "text": "Biz yo'nalishni interfeyslarga aylantiramiz — tizimlar, prototiplar va mahsulotni muqarrar his qildiradigan tafsilotlar." },
+      { "title": "Ishlab chiqish", "text": "Biz zamonaviy texnologiyalar, tartibli muhandislik va har bosqichda doimiy tekshiruv bilan quramiz." },
+      { "title": "Ishga tushirish", "text": "Biz ishga tushiramiz, o'lchaymiz va yaxshilaymiz. Ishga tushirish — bu oxiri emas, boshlanishi." }
+    ]
+  },
+  "why": {
+    "eyebrow": "06 / Nega DEXIO",
+    "title1": "FARQ",
+    "title2": "TAFSILOTLARDA.",
+    "items": [
+      { "title": "Zamonaviy texnologiyalar", "text": "Dolzarb vositalar ongli tanlanadi va to'g'ri ishlatiladi." },
+      { "title": "Ijodiy fikrlash", "text": "Amaliy va aniq ijro bilan qo'llab-quvvatlangan original g'oyalar." },
+      { "title": "Samaradorlik", "text": "Birinchi ko'rinishdan oxirgi o'zaro ta'sirgacha tezlik dizaynda." },
+      { "title": "Sifat", "text": "Yaqindan tekshirganda ham chidaydigan tafsilotlar." },
+      { "title": "Foydalanuvchi tajribasi", "text": "Tushunarli, qulay va foydalanishdan zavq beradigan." },
+      { "title": "Doimiy yaxshilash", "text": "Biz takrorlaymiz, o'lchaymiz va yana yaxshilaymiz." }
+    ]
+  },
+  "contact": {
+    "eyebrow": "07 / Aloqa",
+    "title1": "KELING, BUYUK ISH",
+    "title2": "YARATAYLIK.",
+    "description": "Fikringizni ayting. Fikrlash, mahorat va kodni biz olib kelamiz.",
+    "emailLabel": "Elektron pochta",
+    "locationLabel": "Joylashuv",
+    "location": "Masofaviy — butun dunyo bo'ylab ishlaymiz",
+    "placeholderNote": "Ko'rsatilgan aloqa ma'lumotlari namunaviy.",
+    "slogan": "YARAT. YAXSHILA. TAKRORLA.",
+    "formHead": "LOYIHA SO'ROVI / 01",
+    "name": "Ism",
+    "email": "Elektron pochta",
+    "projectType": "Loyiha turi",
+    "message": "Xabar",
+    "namePlaceholder": "Ismingiz",
+    "emailPlaceholder": "siz@kompaniya.com",
+    "selectPlaceholder": "Yo'nalishni tanlang",
+    "messagePlaceholder": "G'oya, muammo yoki maqsad haqida yozing...",
+    "types": [
+      "Veb ishlab chiqish",
+      "Mobil ilova va o'yin",
+      "Ish stoli dasturi",
+      "UI/UX dizayn",
+      "Raqamli yechimlar",
+      "Maxsus dasturiy ta'minot",
+      "Boshqa"
+    ],
+    "send": "Xabar yuborish",
+    "hint": "Orqa tarmoq ulanmagan — frontend namoyishi",
+    "errors": {
+      "name": "Iltimos, ismingizni kiriting.",
+      "emailEmpty": "Iltimos, elektron pochta manzilingizni kiriting.",
+      "emailInvalid": "Iltimos, to'g'ri elektron pochta manzilini kiriting.",
+      "type": "Iltimos, loyiha turini tanlang.",
+      "messageEmpty": "Iltimos, loyihangiz haqida yozing.",
+      "messageShort": "Biroz ko'proq tafsilot yordam beradi — kamida 12 belgi."
+    },
+    "success": {
+      "title": "Shakl tekshirildi.",
+      "body": "Bu frontend namoyishi — xabar yuborilmadi. Haqiqiy yuborish uchun belgilangan integratsiya nuqtasiga endpoint ulang:"
+    }
+  },
+  "footer": {
+    "slogan": "YARAT. YAXSHILA. TAKRORLA.",
+    "note": "Maqsadli raqamli mahsulotlar yaratadigan mustaqil ijodiy texnologiya jamoasi.",
+    "navigate": "Navigatsiya",
+    "touch": "Bog'lanish",
+    "start": "Loyiha boshlash",
+    "placeholderNote": "Ko'rsatilgan aloqa ma'lumotlari namunaviy.",
+    "copyright": "Barcha huquqlar himoyalangan.",
+    "conceptNote": "Kontseptsiya ko'rgazmasi — mijoz ishlari ko'rsatilmagan.",
+    "backToTop": "Yuqoriga qaytish",
+    "socialPlaceholder": "namunaviy havola"
+  }
+}

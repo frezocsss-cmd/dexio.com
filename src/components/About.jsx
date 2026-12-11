@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Reveal, Stagger, StaggerItem } from './ui/Reveal'
 import MagneticButton from './ui/MagneticButton'
 import Icon from './ui/Icons'
@@ -5,14 +6,10 @@ import { useSmoothScroll } from './ui/scrollContext'
 import { DexioMark } from './ui/Logo'
 import './About.css'
 
-const CAPABILITIES = [
-  { title: 'Digital Innovation', text: 'Ideas translated into products with purpose.', icon: 'spark' },
-  { title: 'Creative Development', text: 'Engineering and craft working as one.', icon: 'pen' },
-  { title: 'Modern Technologies', text: 'The right stack for the problem at hand.', icon: 'layers' },
-  { title: 'User-focused Experiences', text: 'Every decision starts with the people using it.', icon: 'target' },
-]
+const CAPABILITY_ICONS = ['spark', 'pen', 'layers', 'target']
 
 export default function About() {
+  const { t } = useTranslation()
   const { scrollTo } = useSmoothScroll()
 
   const go = (event) => {
@@ -27,32 +24,25 @@ export default function About() {
       <div className="container">
         <div className="about__split">
           <div className="about__copy">
-            <Reveal><span className="eyebrow">02 / About DEXIO</span></Reveal>
+            <Reveal><span className="eyebrow">{t('about.eyebrow')}</span></Reveal>
             <Reveal delay={0.08}>
-              <h2 className="section-title about__title">WE TURN IDEAS INTO <span className="accent">REALITY.</span></h2>
+              <h2 className="section-title about__title">{t('about.title1')} <span className="accent">{t('about.title2')}</span></h2>
             </Reveal>
             <Reveal delay={0.14}>
-              <p className="lead about__lead">
-                DEXIO is a technology-driven creative team focused on building digital
-                products that make a difference.
-              </p>
+              <p className="lead about__lead">{t('about.description')}</p>
             </Reveal>
             <Reveal delay={0.2}>
-              <p className="body-copy about__body">
-                We work at the intersection of design and engineering — shaping concepts,
-                systems and interfaces into software that feels considered, performs
-                beautifully and stands the test of time.
-              </p>
+              <p className="body-copy about__body">{t('about.body')}</p>
             </Reveal>
             <Reveal delay={0.26}>
               <div className="about__actions">
                 <MagneticButton>
                   <a href="#process" className="btn btn--ghost" onClick={go}>
-                    <span>See How We Work</span>
+                    <span>{t('about.cta')}</span>
                     <Icon name="arrow-up-right" size={16} className="btn__arrow" />
                   </a>
                 </MagneticButton>
-                <span className="about__signature mono">CREATE. IMPROVE. REPEAT.</span>
+                <span className="about__signature mono">{t('about.signature')}</span>
               </div>
             </Reveal>
           </div>
@@ -71,7 +61,7 @@ export default function About() {
                 <span className="about__face about__face--top" />
                 <span className="about__face about__face--bottom" />
               </div>
-              <div className="about__core"><DexioMark size={54} /></div>
+              <div className="about__core"><DexioMark size={46} /></div>
               <span className="about__coord about__coord--tl mono">SYS / 0X39</span>
               <span className="about__coord about__coord--br mono">RENDER / LIVE</span>
               <div className="about__crosshair" aria-hidden="true" />
@@ -80,11 +70,11 @@ export default function About() {
         </div>
 
         <Stagger className="about__capabilities" stagger={0.1}>
-          {CAPABILITIES.map((item, index) => (
+          {(t('about.capabilities', { returnObjects: true }) || []).map((item, index) => (
             <StaggerItem className="capability" key={item.title}>
               <div className="capability__top">
                 <span className="capability__num mono">0{index + 1}</span>
-                <Icon name={item.icon} size={22} className="capability__icon" />
+                <Icon name={CAPABILITY_ICONS[index]} size={22} className="capability__icon" />
               </div>
               <h3>{item.title}</h3>
               <p>{item.text}</p>

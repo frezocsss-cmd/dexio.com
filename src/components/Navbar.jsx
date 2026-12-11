@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { useTranslation } from 'react-i18next'
 import Logo from './ui/Logo'
 import MagneticButton from './ui/MagneticButton'
 import Icon from './ui/Icons'
+import LanguageSwitcher from './ui/LanguageSwitcher'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useSmoothScroll } from './ui/scrollContext'
 import { NAV_LINKS, NAV_IDS } from '../data/navigation'
@@ -11,6 +13,7 @@ import './Navbar.css'
 const EASE = [0.22, 1, 0.36, 1]
 
 export default function Navbar() {
+  const { t } = useTranslation()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const active = useActiveSection(NAV_IDS)
@@ -77,21 +80,26 @@ export default function Navbar() {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
         >
-          <a href="#home" className="navbar__logo" aria-label="DEXIO — home" onClick={(e) => goTo(e, 'home')}>
-            <Logo markSize={28} />
+          <a
+            href="#home"
+            className="navbar__logo"
+            aria-label={`DEXIO — ${t('nav.home')}`}
+            onClick={(e) => goTo(e, 'home')}
+          >
+            <Logo markSize={30} />
           </a>
 
-          <nav className="nav-links" aria-label="Primary navigation">
-            {NAV_LINKS.map((link) => (
+          <nav className="nav-links" aria-label={t('nav.primary')}>
+            {NAV_LINKS.map((id) => (
               <a
-                key={link.id}
-                href={`#${link.id}`}
-                className={`nav-link ${active === link.id ? 'is-active' : ''}`}
-                aria-current={active === link.id ? 'page' : undefined}
-                onClick={(e) => goTo(e, link.id)}
+                key={id}
+                href={`#${id}`}
+                className={`nav-link ${active === id ? 'is-active' : ''}`}
+                aria-current={active === id ? 'page' : undefined}
+                onClick={(e) => goTo(e, id)}
               >
-                {link.label}
-                {active === link.id && (
+                {t(`nav.${id}`)}
+                {active === id && (
                   <motion.span layoutId="nav-active-indicator" className="nav-link__indicator" transition={{ duration: 0.4, ease: EASE }} />
                 )}
               </a>
@@ -99,9 +107,10 @@ export default function Navbar() {
           </nav>
 
           <div className="navbar__actions">
+            <LanguageSwitcher className="navbar__lang" />
             <MagneticButton strength={0.2}>
               <a href="#contact" className="btn btn--primary btn--small navbar__cta" onClick={(e) => goTo(e, 'contact')}>
-                <span>Let&apos;s Talk</span>
+                <span>{t('nav.cta')}</span>
                 <Icon name="arrow-up-right" size={14} className="btn__arrow" />
               </a>
             </MagneticButton>
@@ -109,7 +118,7 @@ export default function Navbar() {
               ref={toggleRef}
               type="button"
               className={`nav-toggle ${open ? 'is-open' : ''}`}
-              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')}
               aria-expanded={open}
               aria-controls="mobile-menu"
               onClick={() => setOpen((value) => !value)}
@@ -132,27 +141,28 @@ export default function Navbar() {
             transition={{ duration: 0.55, ease: EASE }}
           >
             <div className="mobile-menu__glow" aria-hidden="true" />
-            <nav aria-label="Mobile navigation" className="mobile-menu__nav">
-              {NAV_LINKS.map((link, index) => (
+            <nav aria-label={t('nav.primary')} className="mobile-menu__nav">
+              {NAV_LINKS.map((id, index) => (
                 <motion.a
-                  key={link.id}
+                  key={id}
                   ref={index === 0 ? firstLinkRef : undefined}
-                  href={`#${link.id}`}
+                  href={`#${id}`}
                   className="mobile-menu__link"
-                  onClick={(e) => goTo(e, link.id)}
+                  onClick={(e) => goTo(e, id)}
                   initial={{ opacity: 0, x: -28 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.15 + index * 0.055, duration: 0.5, ease: EASE }}
                 >
                   <span className="mobile-menu__index">0{index + 1}</span>
-                  <span>{link.label}</span>
+                  <span>{t(`nav.${id}`)}</span>
                   <Icon name="arrow-up-right" size={22} />
                 </motion.a>
               ))}
             </nav>
             <div className="mobile-menu__footer">
-              <span className="eyebrow eyebrow--muted">CREATE. IMPROVE. REPEAT.</span>
+              <span className="eyebrow eyebrow--muted">{t('nav.slogan')}</span>
               <a href="mailto:hello@dexio.studio">hello@dexio.studio</a>
+              <LanguageSwitcher className="lang-switch--menu" />
             </div>
           </motion.div>
         )}

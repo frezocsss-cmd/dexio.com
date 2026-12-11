@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import Logo from './ui/Logo'
 import Icon from './ui/Icons'
 import { NAV_LINKS } from '../data/navigation'
@@ -15,6 +16,7 @@ const SOCIALS = [
 ]
 
 export default function Footer() {
+  const { t } = useTranslation()
   const { scrollTo } = useSmoothScroll()
 
   const go = (event, id) => {
@@ -31,15 +33,15 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <Logo markSize={42} />
-            <p className="footer__slogan">CREATE. IMPROVE. REPEAT.</p>
-            <p className="footer__note">An independent creative technology team building digital products with purpose.</p>
+            <p className="footer__slogan">{t('footer.slogan')}</p>
+            <p className="footer__note">{t('footer.note')}</p>
             <div className="footer__socials">
               {SOCIALS.map((social) => (
                 <a
                   key={social.name}
                   href="#"
-                  aria-label={`${social.name} — placeholder link`}
-                  title={`${social.name} (placeholder)`}
+                  aria-label={`${social.name} — ${t('footer.socialPlaceholder')}`}
+                  title={`${social.name} (${t('footer.socialPlaceholder')})`}
                   onClick={(event) => event.preventDefault()}
                 >
                   <Icon name={social.icon} size={17} />
@@ -48,36 +50,36 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav className="footer__nav" aria-label="Footer navigation">
-            <h2>Navigate</h2>
+          <nav className="footer__nav" aria-label={t('nav.primary')}>
+            <h2>{t('footer.navigate')}</h2>
             <ul>
-              {NAV_LINKS.map((link) => (
-                <li key={link.id}>
-                  <a href={`#${link.id}`} onClick={(event) => go(event, link.id)}>{link.label}</a>
+              {NAV_LINKS.map((id) => (
+                <li key={id}>
+                  <a href={`#${id}`} onClick={(event) => go(event, id)}>{t(`nav.${id}`)}</a>
                 </li>
               ))}
             </ul>
           </nav>
 
           <div className="footer__contact">
-            <h2>Get in touch</h2>
+            <h2>{t('footer.touch')}</h2>
             <ul>
               <li><a href="mailto:hello@dexio.studio">hello@dexio.studio</a></li>
-              <li><span>Remote — working worldwide</span></li>
-              <li><a href="#contact" onClick={(event) => go(event, 'contact')}>Start a project <Icon name="arrow-up-right" size={14} /></a></li>
+              <li><span>{t('contact.location')}</span></li>
+              <li><a href="#contact" onClick={(event) => go(event, 'contact')}>{t('footer.start')} <Icon name="arrow-up-right" size={14} /></a></li>
             </ul>
-            <p className="footer__placeholder mono">Contact details shown are placeholders.</p>
+            <p className="footer__placeholder mono">{t('footer.placeholderNote')}</p>
           </div>
         </div>
 
         <div className="footer__bottom">
           <div className="footer__bottom-left">
-            <span>© {YEAR} DEXIO. All rights reserved.</span>
+            <span>© {YEAR} DEXIO. {t('footer.copyright')}</span>
             <span className="footer__sep">/</span>
-            <span>Concept showcase — no client work implied.</span>
+            <span>{t('footer.conceptNote')}</span>
           </div>
           <button type="button" className="footer__to-top" onClick={() => scrollTo(0)}>
-            <span>Back to top</span>
+            <span>{t('footer.backToTop')}</span>
             <span className="footer__to-top-icon"><Icon name="arrow-down" size={16} /></span>
           </button>
         </div>

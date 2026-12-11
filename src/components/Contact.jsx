@@ -1,38 +1,31 @@
 import { useCallback, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
+import { useTranslation } from 'react-i18next'
 import { Reveal } from './ui/Reveal'
 import MagneticButton from './ui/MagneticButton'
 import Icon from './ui/Icons'
 import { DexioMark } from './ui/Logo'
 import './Contact.css'
 
-const PROJECT_TYPES = [
-  'Web Development',
-  'Mobile App & Game',
-  'Desktop Software',
-  'UI/UX Design',
-  'Digital Solutions',
-  'Custom Software Development',
-  'Something else',
-]
-
 const EMPTY = { name: '', email: '', projectType: '', message: '' }
 
-function validate(values) {
+function validate(values, t) {
   const errors = {}
-  if (!values.name.trim()) errors.name = 'Please enter your name.'
-  if (!values.email.trim()) errors.email = 'Please enter your email.'
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = 'Please enter a valid email address.'
-  if (!values.projectType) errors.projectType = 'Please choose a project type.'
-  if (!values.message.trim()) errors.message = 'Please tell us about your project.'
-  else if (values.message.trim().length < 12) errors.message = 'A little more detail helps — at least 12 characters.'
+  if (!values.name.trim()) errors.name = t('contact.errors.name')
+  if (!values.email.trim()) errors.email = t('contact.errors.emailEmpty')
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) errors.email = t('contact.errors.emailInvalid')
+  if (!values.projectType) errors.projectType = t('contact.errors.type')
+  if (!values.message.trim()) errors.message = t('contact.errors.messageEmpty')
+  else if (values.message.trim().length < 12) errors.message = t('contact.errors.messageShort')
   return errors
 }
 
 export default function Contact() {
+  const { t } = useTranslation()
   const [values, setValues] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const types = t('contact.types', { returnObjects: true }) || []
 
   const update = useCallback((field) => (event) => {
     const value = event.target.value
@@ -48,7 +41,7 @@ export default function Contact() {
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    const nextErrors = validate(values)
+    const nextErrors = validate(values, t)
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length) {
       const firstField = Object.keys(nextErrors)[0]
@@ -73,12 +66,12 @@ export default function Contact() {
       <div className="container">
         <div className="contact__layout">
           <div className="contact__intro">
-            <Reveal><span className="eyebrow">07 / Contact</span></Reveal>
+            <Reveal><span className="eyebrow">{t('contact.eyebrow')}</span></Reveal>
             <Reveal delay={0.08}>
-              <h2 className="section-title contact__title">LET&apos;S BUILD SOMETHING <span className="accent">GREAT.</span></h2>
+              <h2 className="section-title contact__title">{t('contact.title1')} <span className="accent">{t('contact.title2')}</span></h2>
             </Reveal>
             <Reveal delay={0.14}>
-              <p className="lead">Tell us what you have in mind. We&apos;ll bring the thinking, the craft and the code.</p>
+              <p className="lead">{t('contact.description')}</p>
             </Reveal>
 
             <Reveal delay={0.2}>
@@ -86,43 +79,43 @@ export default function Contact() {
                 <div className="contact__detail">
                   <span className="contact__detail-icon"><Icon name="mail" size={19} /></span>
                   <span>
-                    <span className="contact__detail-label">Email</span>
+                    <span className="contact__detail-label">{t('contact.emailLabel')}</span>
                     <a href="mailto:hello@dexio.studio">hello@dexio.studio</a>
                   </span>
                 </div>
                 <div className="contact__detail">
                   <span className="contact__detail-icon"><Icon name="pin" size={19} /></span>
                   <span>
-                    <span className="contact__detail-label">Location</span>
-                    <span className="contact__detail-value">Remote — working worldwide</span>
+                    <span className="contact__detail-label">{t('contact.locationLabel')}</span>
+                    <span className="contact__detail-value">{t('contact.location')}</span>
                   </span>
                 </div>
-                <p className="contact__placeholder-note mono">Contact details shown are placeholders.</p>
+                <p className="contact__placeholder-note mono">{t('contact.placeholderNote')}</p>
               </div>
             </Reveal>
 
             <Reveal delay={0.26} className="contact__mark">
-              <DexioMark size={92} tone="mono" />
-              <span>CREATE. IMPROVE. REPEAT.</span>
+              <DexioMark size={78} tone="mono" />
+              <span>{t('contact.slogan')}</span>
             </Reveal>
           </div>
 
           <Reveal className="contact__form-wrap" delay={0.12} x={28}>
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
               <div className="contact-form__head">
-                <span className="mono">PROJECT INQUIRY / 01</span>
+                <span className="mono">{t('contact.formHead')}</span>
                 <span className="glow-dot" />
               </div>
 
               <div className="field-row">
                 <div className={`field ${errors.name ? 'has-error' : ''}`}>
-                  <label htmlFor="contact-name">Name</label>
+                  <label htmlFor="contact-name">{t('contact.name')}</label>
                   <input
                     id="contact-name"
                     name="name"
                     type="text"
                     autoComplete="name"
-                    placeholder="Your name"
+                    placeholder={t('contact.namePlaceholder')}
                     value={values.name}
                     onChange={update('name')}
                     aria-invalid={Boolean(errors.name)}
@@ -134,13 +127,13 @@ export default function Contact() {
                 </div>
 
                 <div className={`field ${errors.email ? 'has-error' : ''}`}>
-                  <label htmlFor="contact-email">Email</label>
+                  <label htmlFor="contact-email">{t('contact.email')}</label>
                   <input
                     id="contact-email"
                     name="email"
                     type="email"
                     autoComplete="email"
-                    placeholder="you@company.com"
+                    placeholder={t('contact.emailPlaceholder')}
                     value={values.email}
                     onChange={update('email')}
                     aria-invalid={Boolean(errors.email)}
@@ -153,7 +146,7 @@ export default function Contact() {
               </div>
 
               <div className={`field ${errors.projectType ? 'has-error' : ''}`}>
-                <label htmlFor="contact-projectType">Project type</label>
+                <label htmlFor="contact-projectType">{t('contact.projectType')}</label>
                 <div className="field__select-wrap">
                   <select
                     id="contact-projectType"
@@ -163,8 +156,8 @@ export default function Contact() {
                     aria-invalid={Boolean(errors.projectType)}
                     aria-describedby={errors.projectType ? 'error-projectType' : undefined}
                   >
-                    <option value="">Select a discipline</option>
-                    {PROJECT_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+                    <option value="">{t('contact.selectPlaceholder')}</option>
+                    {types.map((type, index) => <option key={type} value={String(index)}>{type}</option>)}
                   </select>
                   <Icon name="chevron-down" size={18} className="field__chevron" />
                 </div>
@@ -174,12 +167,12 @@ export default function Contact() {
               </div>
 
               <div className={`field ${errors.message ? 'has-error' : ''}`}>
-                <label htmlFor="contact-message">Message</label>
+                <label htmlFor="contact-message">{t('contact.message')}</label>
                 <textarea
                   id="contact-message"
                   name="message"
                   rows="5"
-                  placeholder="Tell us about the idea, the challenge or the goal..."
+                  placeholder={t('contact.messagePlaceholder')}
                   value={values.message}
                   onChange={update('message')}
                   aria-invalid={Boolean(errors.message)}
@@ -193,11 +186,11 @@ export default function Contact() {
               <div className="contact-form__foot">
                 <MagneticButton strength={0.18}>
                   <button type="submit" className="btn btn--primary">
-                    <span>Send Message</span>
+                    <span>{t('contact.send')}</span>
                     <Icon name="arrow-up-right" size={16} className="btn__arrow" />
                   </button>
                 </MagneticButton>
-                <span className="contact-form__hint mono">No backend connected — frontend demo</span>
+                <span className="contact-form__hint mono">{t('contact.hint')}</span>
               </div>
 
               <AnimatePresence>
@@ -211,7 +204,7 @@ export default function Contact() {
                   >
                     <Icon name="check" size={18} />
                     <span>
-                      <strong>Form validated.</strong> This is a frontend demo — no message was sent. Connect an endpoint at the marked integration point in <code>src/components/Contact.jsx</code>.
+                      <strong>{t('contact.success.title')}</strong> {t('contact.success.body')} <code>src/components/Contact.jsx</code>
                     </span>
                   </motion.div>
                 )}

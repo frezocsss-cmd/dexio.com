@@ -1,57 +1,38 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { useTranslation } from 'react-i18next'
 import { Reveal, Stagger, StaggerItem } from './ui/Reveal'
 import Icon from './ui/Icons'
 import ProjectArt from './ProjectArt'
 import { useSmoothScroll } from './ui/scrollContext'
 import './Projects.css'
 
-const PROJECTS = [
-  {
-    title: 'NEXUS',
-    category: 'Mobile product / concept',
-    description: 'A conceptual finance app focused on clarity, speed and a feeling of complete control.',
-    tags: ['Product design', 'React Native', 'Motion'],
-    variant: 'nexus',
-  },
-  {
-    title: 'ORBIT',
-    category: 'Desktop software / concept',
-    description: 'An analytics workspace concept that turns dense data into an interface you can read at a glance.',
-    tags: ['Desktop', 'Data visualisation', 'TypeScript'],
-    variant: 'orbit',
-  },
-  {
-    title: 'ATLAS',
-    category: 'Web experience / concept',
-    description: 'An exploratory web platform concept built around connected systems and spatial navigation.',
-    tags: ['WebGL', 'Frontend', 'Design system'],
-    variant: 'atlas',
-  },
-  {
-    title: 'PULSE',
-    category: 'Digital solutions / concept',
-    description: 'A visual identity and digital system study exploring rhythm, signal and responsive motion.',
-    tags: ['Brand system', 'UI/UX', 'Prototype'],
-    variant: 'pulse',
-  },
-]
-
 const EASE = [0.22, 1, 0.36, 1]
 
 export default function Projects() {
-  const [selected, setSelected] = useState(null)
+  const { t } = useTranslation()
+  const [selectedIndex, setSelectedIndex] = useState(null)
   const closeRef = useRef(null)
   const { scrollTo, stop, start } = useSmoothScroll()
+  const projects = t('projects.items', { returnObjects: true }) || []
+  const selected = selectedIndex === null ? null : projects[selectedIndex]
+
+  const artLabels = useMemo(() => ({
+    balance: t('projects.art.balance'),
+    performance: t('projects.art.performance'),
+    atlas: t('projects.art.atlas'),
+    pulse: t('projects.art.pulse'),
+    slogan: t('nav.slogan'),
+  }), [t])
 
   useEffect(() => {
-    if (!selected) return undefined
+    if (selectedIndex === null) return undefined
     const previous = document.activeElement
     closeRef.current?.focus()
     document.body.style.overflow = 'hidden'
     stop()
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setSelected(null)
+      if (event.key === 'Escape') setSelectedIndex(null)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
@@ -60,11 +41,11 @@ export default function Projects() {
       start()
       if (previous instanceof HTMLElement) previous.focus()
     }
-  }, [selected, stop, start])
+  }, [selectedIndex, stop, start])
 
   const goToContact = useCallback((event) => {
     event.preventDefault()
-    setSelected(null)
+    setSelectedIndex(null)
     scrollTo('#contact')
     window.history.replaceState(null, '', '#contact')
   }, [scrollTo])
@@ -75,18 +56,18 @@ export default function Projects() {
       <div className="container">
         <div className="projects__head">
           <div>
-            <Reveal><span className="eyebrow">04 / Featured concepts</span></Reveal>
+            <Reveal><span className="eyebrow">{t('projects.eyebrow')}</span></Reveal>
             <Reveal delay={0.08}>
-              <h2 className="section-title">SELECTED <span className="accent">WORK.</span></h2>
+              <h2 className="section-title">{t('projects.title1')} <span className="accent">{t('projects.title2')}</span></h2>
             </Reveal>
           </div>
           <Reveal delay={0.14}>
-            <p className="lead">A look at the kind of thinking we bring to every build. These are illustrative concept studies — not client projects.</p>
+            <p className="lead">{t('projects.description')}</p>
           </Reveal>
         </div>
 
         <Stagger className="projects__grid" stagger={0.1}>
-          {PROJECTS.map((project, index) => (
+          {projects.map((project, index) => (
             <StaggerItem
               key={project.title}
               className={`project-card ${index % 2 === 1 ? 'project-card--offset' : ''} ${index === 0 || index === 3 ? 'project-card--wide' : 'project-card--narrow'}`}
@@ -94,14 +75,14 @@ export default function Projects() {
               <button
                 type="button"
                 className="project-card__button"
-                onClick={() => setSelected(project)}
-                aria-label={`View ${project.title} concept details`}
+                onClick={() => setSelectedIndex(index)}
+                aria-label={`${t('projects.view')}: ${project.title}`}
               >
                 <span className="project-card__art">
-                  <ProjectArt variant={project.variant} />
+                  <ProjectArt variant={['nexus', 'orbit', 'atlas', 'pulse'][index]} labels={artLabels} />
                   <span className="project-card__art-overlay">
                     <span className="project-card__view">
-                      View Concept <Icon name="arrow-up-right" size={16} />
+                      {t('projects.view')} <Icon name="arrow-up-right" size={16} />
                     </span>
                   </span>
                   <span className="project-card__index mono">0{index + 1} / 04</span>
@@ -130,7 +111,7 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            onClick={() => setSelected(null)}
+            onClick={() => setSelectedIndex(null)}
           >
             <motion.div
               className="project-modal__panel"
@@ -147,12 +128,14 @@ export default function Projects() {
                 ref={closeRef}
                 type="button"
                 className="project-modal__close"
-                aria-label="Close project details"
-                onClick={() => setSelected(null)}
+                aria-label={t('common.close')}
+                onClick={() => setSelectedIndex(null)}
               >
                 <Icon name="close" size={20} />
               </button>
-              <div className="project-modal__art"><ProjectArt variant={selected.variant} /></div>
+              <div className="project-modal__art">
+                <ProjectArt variant={['nexus', 'orbit', 'atlas', 'pulse'][selectedIndex]} labels={artLabels} />
+              </div>
               <div className="project-modal__content">
                 <span className="eyebrow">{selected.category}</span>
                 <h3 id="project-modal-title">{selected.title}</h3>
@@ -160,11 +143,9 @@ export default function Projects() {
                 <div className="project-modal__tags">
                   {selected.tags.map((tag) => <span className="tag tag--green" key={tag}>{tag}</span>)}
                 </div>
-                <p className="project-modal__disclaimer">
-                  Illustrative concept study created for this portfolio showcase. It is not completed client work.
-                </p>
+                <p className="project-modal__disclaimer">{t('projects.disclaimer')}</p>
                 <a href="#contact" className="btn btn--primary btn--small" onClick={goToContact}>
-                  <span>Start a Similar Project</span>
+                  <span>{t('projects.similar')}</span>
                   <Icon name="arrow-up-right" size={15} className="btn__arrow" />
                 </a>
               </div>

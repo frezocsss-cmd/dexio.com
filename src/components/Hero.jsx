@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useRef, useState } from 'react'
 import { motion, useInView, useReducedMotion } from 'motion/react'
+import { useTranslation } from 'react-i18next'
 import { Reveal, TextReveal } from './ui/Reveal'
 import MagneticButton from './ui/MagneticButton'
 import Particles from './ui/Particles'
@@ -13,6 +14,7 @@ const HeroScene = lazy(() => import('./HeroScene'))
 const EASE = [0.22, 1, 0.36, 1]
 
 export default function Hero() {
+  const { t, i18n } = useTranslation()
   const visualRef = useRef(null)
   const mouseRef = useRef({ x: 0, y: 0 })
   const inView = useInView(visualRef, { amount: 0.1 })
@@ -49,40 +51,37 @@ export default function Hero() {
       <div className="container hero__container">
         <div className="hero__content">
           <Reveal className="hero__eyebrow-row" y={16}>
-            <span className="eyebrow">Creative technology studio</span>
-            <span className="hero__tagline"><span className="glow-dot" />Create. Improve. Repeat.</span>
+            <span className="eyebrow">{t('hero.eyebrow')}</span>
+            <span className="hero__tagline"><span className="glow-dot" />{t('hero.slogan')}</span>
           </Reveal>
 
-          <h1 className="hero__title">
+          <h1 className={`hero__title hero__title--${i18n.language.split('-')[0]}`}>
             <span className="hero__line">
-              <TextReveal delay={0.1}>WE BUILD</TextReveal>
+              <TextReveal delay={0.1}>{t('hero.line1')}</TextReveal>
             </span>
             <span className="hero__line">
-              <TextReveal delay={0.22}>DIGITAL</TextReveal>
+              <TextReveal delay={0.22}>{t('hero.line2')}</TextReveal>
             </span>
             <span className="hero__line">
-              <span className="hero__outline"><TextReveal delay={0.32}>FUTURES.</TextReveal></span>
+              <span className="hero__outline"><TextReveal delay={0.32}>{t('hero.line3')}</TextReveal></span>
             </span>
           </h1>
 
           <Reveal delay={0.5} y={22}>
-            <p className="lead hero__lead">
-              We create powerful digital experiences, intelligent software and innovative
-              solutions that move businesses forward.
-            </p>
+            <p className="lead hero__lead">{t('hero.description')}</p>
           </Reveal>
 
           <Reveal delay={0.62} y={22}>
             <div className="hero__actions">
               <MagneticButton>
                 <a href="#projects" className="btn btn--primary" onClick={(e) => go(e, 'projects')}>
-                  <span>Explore Our Work</span>
+                  <span>{t('hero.ctaWork')}</span>
                   <Icon name="arrow-up-right" size={16} className="btn__arrow" />
                 </a>
               </MagneticButton>
               <MagneticButton>
                 <a href="#contact" className="btn btn--ghost" onClick={(e) => go(e, 'contact')}>
-                  <span>Start a Project</span>
+                  <span>{t('hero.ctaProject')}</span>
                   <Icon name="arrow-right" size={16} className="btn__arrow" />
                 </a>
               </MagneticButton>
@@ -92,9 +91,9 @@ export default function Hero() {
           <Reveal delay={0.78} y={16}>
             <div className="hero__note">
               <span className="hero__note-line" />
-              <span>Independent digital team</span>
+              <span>{t('hero.note1')}</span>
               <span className="hero__note-sep">/</span>
-              <span>Built for what&apos;s next</span>
+              <span>{t('hero.note2')}</span>
             </div>
           </Reveal>
         </div>
@@ -104,7 +103,7 @@ export default function Hero() {
           <div className="hero-visual__fallback" aria-hidden="true">
             <div className="fallback-ring fallback-ring--one" />
             <div className="fallback-ring fallback-ring--two" />
-            <DexioMark size={360} className="fallback-mark" />
+            <DexioMark size={340} className="fallback-mark" />
           </div>
           {webgl && (
             <Suspense fallback={null}>
@@ -119,8 +118,8 @@ export default function Hero() {
             transition={{ delay: 1.1, duration: 0.8, ease: EASE }}
             aria-hidden="true"
           >
-            <span>FIG. 01</span>
-            <span>DEXIO CORE</span>
+            <span>{t('hero.fig')}</span>
+            <span>{t('hero.core')}</span>
           </motion.div>
           <motion.div
             className="hero-visual__label hero-visual__label--bottom"
@@ -129,7 +128,7 @@ export default function Hero() {
             transition={{ delay: 1.25, duration: 0.8, ease: EASE }}
             aria-hidden="true"
           >
-            <span>STRUCTURE / MOTION</span>
+            <span>{t('hero.structure')}</span>
             <span>∞</span>
           </motion.div>
           <div className="hero-visual__cross hero-visual__cross--tl" aria-hidden="true" />
@@ -138,7 +137,7 @@ export default function Hero() {
       </div>
 
       <div className="hero__bottom" aria-hidden="true">
-        <span>Scroll to explore</span>
+        <span>{t('hero.scroll')}</span>
         <span className="hero__bottom-line" />
         <span className="mono">01 — 09</span>
       </div>
