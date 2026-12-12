@@ -82,8 +82,8 @@
   margin: 0;
   font-size: clamp(3.35rem, 7.2vw, 7.4rem);
   font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.068em;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
 
@@ -98,7 +98,7 @@
 .hero__line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.04em;
+  padding-bottom: 0.12em;
 }
 
 .hero__line > span {
