@@ -14,7 +14,7 @@ export default function LanguageSwitcher({ className = '' }) {
   }
 
   return (
-    <div className={`lang-switch ${className}`} role="group" aria-label={t('nav.language')}>
+    <div className={`lang-switch glass-segment ${className}`} role="group" aria-label={t('nav.language')}>
       {LANGUAGES.map((language) => (
         <button
           key={language.code}

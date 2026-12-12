@@ -23,7 +23,11 @@
   aspect-ratio: 1 / 1;
   margin-inline: auto;
   --radius: 190px;
-  background: radial-gradient(circle at center, rgba(57, 255, 20, 0.075), transparent 62%);
+  background:
+    var(--glass-specular),
+    var(--glass-sheen),
+    radial-gradient(circle at center, rgba(57, 255, 20, 0.09), transparent 62%),
+    var(--glass-tint);
 }
 
 .why__ring {
@@ -47,8 +51,8 @@
 .why__crosshair {
   position: absolute;
   inset: 6%;
-  border-left: 1px solid rgba(255, 255, 255, 0.04);
-  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  border-left: 1px solid rgba(var(--white-rgb), 0.04);
+  border-right: 1px solid rgba(var(--white-rgb), 0.04);
 }
 
 .why__crosshair::before,
@@ -58,7 +62,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(var(--white-rgb), 0.04);
 }
 
 .why__crosshair::before { top: 32%; }
@@ -72,10 +76,10 @@
   place-items: center;
   width: 108px;
   height: 108px;
-  border: 1px solid rgba(57, 255, 20, 0.45);
-  border-radius: 50%;
-  background: rgba(5, 8, 5, 0.92);
-  box-shadow: 0 0 50px -10px rgba(57, 255, 20, 0.35), inset 0 0 30px -12px rgba(57, 255, 20, 0.3);
+  border-color: var(--glass-edge-strong);
+  border-radius: var(--glass-pill);
+  background: var(--glass-specular), var(--glass-sheen), var(--glass-tint-strong);
+  box-shadow: inset 0 1px 0 var(--glass-inner), 0 0 50px -10px rgba(57, 255, 20, 0.45), var(--glass-glow);
   transform: translate(-50%, -50%);
 }
 
@@ -93,7 +97,7 @@
 .why__node-dot {
   width: 9px;
   height: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(var(--white-rgb), 0.4);
   border-radius: 50%;
   background: var(--bg);
   transition: background 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease), transform 0.45s var(--ease);
@@ -108,13 +112,13 @@
 
 .why__node.is-active .why__node-dot {
   background: var(--green);
-  border-color: var(--green);
+  border-color: var(--green-text);
   box-shadow: 0 0 16px 4px rgba(57, 255, 20, 0.5);
   transform: scale(1.35);
 }
 
 .why__node.is-active .why__node-label {
-  color: var(--green);
+  color: var(--green-text);
 }
 
 .why__coordinate {
@@ -144,24 +148,18 @@
   gap: 14px;
   align-items: center;
   width: 100%;
-  padding: 22px 12px 22px 0;
-  border: 0;
-  border-top: 1px solid var(--line-soft);
-  background: none;
+  padding: 18px 20px;
+  border: 1px solid var(--glass-edge);
   text-align: left;
   color: inherit;
   transition: padding-left 0.45s var(--ease), background 0.45s var(--ease), border-color 0.45s var(--ease);
 }
 
-.why__item:last-child {
-  border-bottom: 1px solid var(--line-soft);
-}
-
 .why__item:hover,
 .why__item.is-active {
-  padding-left: 14px;
-  border-color: var(--line);
-  background: linear-gradient(90deg, rgba(57, 255, 20, 0.045), transparent 70%);
+  padding-left: 24px;
+  border-color: var(--glass-edge-strong);
+  background: var(--glass-specular), var(--glass-sheen), linear-gradient(90deg, rgba(57, 255, 20, 0.06), transparent 70%), var(--glass-tint-soft);
 }
 
 .why__item-num {
@@ -172,7 +170,7 @@
 }
 
 .why__item.is-active .why__item-num {
-  color: var(--green);
+  color: var(--green-text);
 }
 
 .why__item-icon {
@@ -180,13 +178,14 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--line-soft);
+  border-color: var(--glass-edge);
+  border-radius: var(--glass-pill);
   color: var(--muted);
   transition: color 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease);
 }
 
 .why__item.is-active .why__item-icon {
-  color: var(--green);
+  color: var(--green-text);
   border-color: var(--line);
   transform: rotate(-8deg);
 }
@@ -204,7 +203,7 @@
 }
 
 .why__item.is-active .why__item-title {
-  color: var(--green);
+  color: var(--green-text);
 }
 
 .why__item-desc {
@@ -219,7 +218,7 @@
 }
 
 .why__item.is-active .why__item-arrow {
-  color: var(--green);
+  color: var(--green-text);
   transform: translate(3px, -3px);
 }
 

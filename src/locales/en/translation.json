@@ -1,5 +1,7 @@
 {
-  "common": { "close": "Close" },
+  "common": {
+    "close": "Close"
+  },
   "meta": {
     "title": "DEXIO — We Build Digital Futures",
     "description": "DEXIO is a technology-driven creative team building powerful digital experiences, intelligent software and innovative solutions that move businesses forward."
@@ -32,7 +34,22 @@
     "fig": "FIG. 01",
     "core": "DEXIO CORE",
     "structure": "STRUCTURE / MOTION",
-    "scroll": "Scroll to explore"
+    "scroll": "Scroll to explore",
+    "orbit": "CREATE · IMPROVE · REPEAT · ",
+    "stats": [
+      {
+        "value": "07",
+        "label": "Projects delivered"
+      },
+      {
+        "value": "03",
+        "label": "Languages supported"
+      },
+      {
+        "value": "∞",
+        "label": "Ideas in motion"
+      }
+    ]
   },
   "brand": {
     "eyebrow": "01 / Brand identity",
@@ -72,10 +89,22 @@
     "cta": "See How We Work",
     "signature": "CREATE. IMPROVE. REPEAT.",
     "capabilities": [
-      { "title": "Digital Innovation", "text": "Ideas translated into products with purpose." },
-      { "title": "Creative Development", "text": "Engineering and craft working as one." },
-      { "title": "Modern Technologies", "text": "The right stack for the problem at hand." },
-      { "title": "User-focused Experiences", "text": "Every decision starts with the people using it." }
+      {
+        "title": "Digital Innovation",
+        "text": "Ideas translated into products with purpose."
+      },
+      {
+        "title": "Creative Development",
+        "text": "Engineering and craft working as one."
+      },
+      {
+        "title": "Modern Technologies",
+        "text": "The right stack for the problem at hand."
+      },
+      {
+        "title": "User-focused Experiences",
+        "text": "Every decision starts with the people using it."
+      }
     ]
   },
   "services": {
@@ -87,52 +116,29 @@
     "team": "One integrated team",
     "capability": "Capability",
     "items": [
-      { "title": "Mobile Apps & Games", "text": "Native-feeling applications and immersive games engineered for performance on every screen." },
-      { "title": "Desktop Software", "text": "Powerful, reliable desktop tools built for complex workflows and demanding users." },
-      { "title": "Digital Solutions", "text": "End-to-end digital systems that simplify operations and unlock new possibilities." },
-      { "title": "Web Development", "text": "Fast, accessible websites and web platforms built to scale with your ambition." },
-      { "title": "UI/UX Design", "text": "Clear, expressive interfaces shaped by research, systems thinking and craft." },
-      { "title": "Custom Software Development", "text": "Bespoke software designed around the way your business actually works." }
-    ]
-  },
-  "projects": {
-    "eyebrow": "04 / Featured concepts",
-    "title1": "SELECTED",
-    "title2": "WORK.",
-    "description": "A look at the kind of thinking we bring to every build. These are illustrative concept studies — not client projects.",
-    "view": "View Concept",
-    "disclaimer": "Illustrative concept study created for this portfolio showcase. It is not completed client work.",
-    "similar": "Start a Similar Project",
-    "art": {
-      "balance": "Balance",
-      "performance": "PERFORMANCE / OVERVIEW",
-      "atlas": "ATLAS / SYSTEM MAP",
-      "pulse": "PULSE / DIGITAL SYSTEM"
-    },
-    "items": [
       {
-        "title": "NEXUS",
-        "category": "Mobile product / concept",
-        "description": "A conceptual finance app focused on clarity, speed and a feeling of complete control.",
-        "tags": ["Product design", "React Native", "Motion"]
+        "title": "Mobile Apps & Games",
+        "text": "Native-feeling applications and immersive games engineered for performance on every screen."
       },
       {
-        "title": "ORBIT",
-        "category": "Desktop software / concept",
-        "description": "An analytics workspace concept that turns dense data into an interface you can read at a glance.",
-        "tags": ["Desktop", "Data visualisation", "TypeScript"]
+        "title": "Desktop Software",
+        "text": "Powerful, reliable desktop tools built for complex workflows and demanding users."
       },
       {
-        "title": "ATLAS",
-        "category": "Web experience / concept",
-        "description": "An exploratory web platform concept built around connected systems and spatial navigation.",
-        "tags": ["WebGL", "Frontend", "Design system"]
+        "title": "Digital Solutions",
+        "text": "End-to-end digital systems that simplify operations and unlock new possibilities."
       },
       {
-        "title": "PULSE",
-        "category": "Digital solutions / concept",
-        "description": "A visual identity and digital system study exploring rhythm, signal and responsive motion.",
-        "tags": ["Brand system", "UI/UX", "Prototype"]
+        "title": "Web Development",
+        "text": "Fast, accessible websites and web platforms built to scale with your ambition."
+      },
+      {
+        "title": "UI/UX Design",
+        "text": "Clear, expressive interfaces shaped by research, systems thinking and craft."
+      },
+      {
+        "title": "Custom Software Development",
+        "text": "Bespoke software designed around the way your business actually works."
       }
     ]
   },
@@ -142,11 +148,26 @@
     "title2": "FORWARD.",
     "description": "A clear path from first conversation to a product in the hands of real people.",
     "steps": [
-      { "title": "Discover", "text": "We listen, research and ask the right questions. Every good solution starts with a clear understanding of the problem." },
-      { "title": "Strategy", "text": "We map the terrain, define priorities and shape a plan that connects business goals with real user needs." },
-      { "title": "Design", "text": "We turn direction into interfaces — systems, prototypes and details that make the product feel inevitable." },
-      { "title": "Development", "text": "We build with modern technologies, disciplined engineering and continuous validation at every stage." },
-      { "title": "Launch", "text": "We ship, measure and refine. Launch is a beginning, not an ending — improvement never stops." }
+      {
+        "title": "Discover",
+        "text": "We listen, research and ask the right questions. Every good solution starts with a clear understanding of the problem."
+      },
+      {
+        "title": "Strategy",
+        "text": "We map the terrain, define priorities and shape a plan that connects business goals with real user needs."
+      },
+      {
+        "title": "Design",
+        "text": "We turn direction into interfaces — systems, prototypes and details that make the product feel inevitable."
+      },
+      {
+        "title": "Development",
+        "text": "We build with modern technologies, disciplined engineering and continuous validation at every stage."
+      },
+      {
+        "title": "Launch",
+        "text": "We ship, measure and refine. Launch is a beginning, not an ending — improvement never stops."
+      }
     ]
   },
   "why": {
@@ -154,12 +175,30 @@
     "title1": "THE DIFFERENCE IS",
     "title2": "IN THE DETAILS.",
     "items": [
-      { "title": "Modern technologies", "text": "Current tools, chosen deliberately and used properly." },
-      { "title": "Creative thinking", "text": "Original ideas backed by practical, focused execution." },
-      { "title": "Performance", "text": "Fast by design — from first paint to final interaction." },
-      { "title": "Quality", "text": "Details that hold up under close inspection." },
-      { "title": "User experience", "text": "Intuitive, accessible and genuinely enjoyable to use." },
-      { "title": "Continuous improvement", "text": "We iterate, measure and make it better again." }
+      {
+        "title": "Modern technologies",
+        "text": "Current tools, chosen deliberately and used properly."
+      },
+      {
+        "title": "Creative thinking",
+        "text": "Original ideas backed by practical, focused execution."
+      },
+      {
+        "title": "Performance",
+        "text": "Fast by design — from first paint to final interaction."
+      },
+      {
+        "title": "Quality",
+        "text": "Details that hold up under close inspection."
+      },
+      {
+        "title": "User experience",
+        "text": "Intuitive, accessible and genuinely enjoyable to use."
+      },
+      {
+        "title": "Continuous improvement",
+        "text": "We iterate, measure and make it better again."
+      }
     ]
   },
   "contact": {
@@ -216,5 +255,125 @@
     "conceptNote": "Concept showcase — no client work implied.",
     "backToTop": "Back to top",
     "socialPlaceholder": "placeholder link"
+  },
+  "work": {
+    "eyebrow": "04 / Our work",
+    "title1": "BUILT WITH PURPOSE.",
+    "title2": "DESIGNED TO PERFORM.",
+    "description": "Every project is a new challenge, a new idea and a digital experience built to make a difference.",
+    "filters": {
+      "all": "All Projects",
+      "ecommerce": "E-commerce",
+      "education": "Education",
+      "fashion": "Fashion",
+      "food": "Food & Gifts",
+      "other": "Other"
+    },
+    "filterLabel": "Filter projects",
+    "view": "View Live Project",
+    "details": "Project details",
+    "visit": "Visit Website",
+    "features": "Project characteristics",
+    "items": [
+      {
+        "name": "OZBECROSS",
+        "category": "E-commerce / Fashion",
+        "description": "A modern clothing e-commerce experience with a focus on presenting fashion products and creating a convenient online shopping experience.",
+        "features": [
+          "Product catalogue",
+          "Telegram ordering",
+          "Uzbekistan-wide delivery",
+          "UZ / RU / EN"
+        ]
+      },
+      {
+        "name": "NEXUS EDUCATION",
+        "category": "Education / Dashboard",
+        "description": "An educational management dashboard designed to organise information and provide a structured digital management experience.",
+        "features": [
+          "Admin login",
+          "Students & groups",
+          "Payments & debt control",
+          "Attendance & analytics",
+          "Light mode"
+        ]
+      },
+      {
+        "name": "ZUNO TOYS",
+        "category": "E-commerce / Toys & Gifts",
+        "description": "A modern online store for premium soft toys and gifts, designed to present products attractively and make shopping convenient.",
+        "features": [
+          "Six product categories",
+          "Product catalogue",
+          "Order flow",
+          "Delivery information",
+          "Store location"
+        ]
+      },
+      {
+        "name": "LABERRY",
+        "category": "E-commerce / Chocolate & Gifts",
+        "description": "A premium digital storefront for chocolate-covered strawberries, gift collections and beautifully presented sweet experiences.",
+        "features": [
+          "Product collections",
+          "Gift boxes",
+          "Telegram & WhatsApp ordering",
+          "UZ / RU / EN",
+          "Light / dark mode"
+        ]
+      },
+      {
+        "name": "CHOCOBERRY",
+        "category": "E-commerce / Food & Gifts",
+        "description": "A premium online store for chocolate-covered strawberries, gift boxes and special occasions, featuring product collections and ordering information.",
+        "features": [
+          "Product catalogue",
+          "Customer reviews",
+          "Delivery & branches",
+          "UZ / RU",
+          "Direct ordering"
+        ]
+      },
+      {
+        "name": "FIANO FLOWERS",
+        "category": "E-commerce / Flowers",
+        "description": "A floral shopping experience focused on beautiful bouquets, gifts and presenting flower collections in an elegant digital environment.",
+        "features": [
+          "Bouquets & compositions",
+          "Category filters",
+          "24/7 delivery",
+          "UZ / RU / EN",
+          "Admin panel"
+        ]
+      },
+      {
+        "name": "LONDON MEN'S WEAR",
+        "category": "E-commerce / Men's Fashion",
+        "description": "A premium men's fashion storefront focused on clothing, sneakers and modern style.",
+        "features": [
+          "Product catalogue",
+          "Shopping cart",
+          "New arrivals & sneakers",
+          "Lookbook",
+          "EN / RU / UZ"
+        ]
+      }
+    ]
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light mode",
+    "dark": "Dark mode",
+    "switch": "Switch theme"
+  },
+  "marquee": {
+    "items": [
+      "CREATE",
+      "IMPROVE",
+      "REPEAT",
+      "DIGITAL PRODUCTS",
+      "CREATIVE TECHNOLOGY",
+      "BUILT TO PERFORM"
+    ]
   }
 }

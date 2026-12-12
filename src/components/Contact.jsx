@@ -77,14 +77,14 @@ export default function Contact() {
             <Reveal delay={0.2}>
               <div className="contact__details">
                 <div className="contact__detail">
-                  <span className="contact__detail-icon"><Icon name="mail" size={19} /></span>
+                  <span className="contact__detail-icon glass glass--soft glass--pill"><Icon name="mail" size={19} /></span>
                   <span>
                     <span className="contact__detail-label">{t('contact.emailLabel')}</span>
-                    <a href="mailto:hello@dexio.studio">hello@dexio.studio</a>
+                    <a href="mailto:hello@dexio.studio">dexiosoftware@gmail.com</a>
                   </span>
                 </div>
                 <div className="contact__detail">
-                  <span className="contact__detail-icon"><Icon name="pin" size={19} /></span>
+                  <span className="contact__detail-icon glass glass--soft glass--pill"><Icon name="pin" size={19} /></span>
                   <span>
                     <span className="contact__detail-label">{t('contact.locationLabel')}</span>
                     <span className="contact__detail-value">{t('contact.location')}</span>
@@ -101,7 +101,7 @@ export default function Contact() {
           </div>
 
           <Reveal className="contact__form-wrap" delay={0.12} x={28}>
-            <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <form className="contact-form glass glass--strong glass--lg" onSubmit={handleSubmit} noValidate>
               <div className="contact-form__head">
                 <span className="mono">{t('contact.formHead')}</span>
                 <span className="glow-dot" />
@@ -196,7 +196,7 @@ export default function Contact() {
               <AnimatePresence>
                 {submitted && (
                   <motion.div
-                    className="contact-form__status"
+                    className="contact-form__status glass glass--soft glass--pill"
                     role="status"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}

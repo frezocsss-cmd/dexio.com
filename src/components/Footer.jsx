@@ -40,6 +40,7 @@ export default function Footer() {
                 <a
                   key={social.name}
                   href="#"
+                  className="glass glass--soft glass--pill glass--interactive"
                   aria-label={`${social.name} — ${t('footer.socialPlaceholder')}`}
                   title={`${social.name} (${t('footer.socialPlaceholder')})`}
                   onClick={(event) => event.preventDefault()}
@@ -50,7 +51,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <nav className="footer__nav" aria-label={t('nav.primary')}>
+          <nav className="footer__nav glass glass--soft glass--lg" aria-label={t('nav.primary')}>
             <h2>{t('footer.navigate')}</h2>
             <ul>
               {NAV_LINKS.map((id) => (
@@ -61,10 +62,10 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div className="footer__contact">
+          <div className="footer__contact glass glass--soft glass--lg">
             <h2>{t('footer.touch')}</h2>
             <ul>
-              <li><a href="mailto:hello@dexio.studio">hello@dexio.studio</a></li>
+              <li><a href="mailto:hellodexiosoftware@gmail.com">dexiosoftware@gmail.com</a></li>
               <li><span>{t('contact.location')}</span></li>
               <li><a href="#contact" onClick={(event) => go(event, 'contact')}>{t('footer.start')} <Icon name="arrow-up-right" size={14} /></a></li>
             </ul>
@@ -72,7 +73,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer__bottom">
+        <div className="footer__bottom glass glass--flat">
           <div className="footer__bottom-left">
             <span>© {YEAR} DEXIO. {t('footer.copyright')}</span>
             <span className="footer__sep">/</span>
@@ -80,7 +81,7 @@ export default function Footer() {
           </div>
           <button type="button" className="footer__to-top" onClick={() => scrollTo(0)}>
             <span>{t('footer.backToTop')}</span>
-            <span className="footer__to-top-icon"><Icon name="arrow-down" size={16} /></span>
+            <span className="footer__to-top-icon glass glass--soft glass--pill"><Icon name="arrow-down" size={16} /></span>
           </button>
         </div>
       </div>

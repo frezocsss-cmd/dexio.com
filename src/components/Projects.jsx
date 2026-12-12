@@ -1,38 +1,75 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { Reveal, Stagger, StaggerItem } from './ui/Reveal'
+import { Reveal } from './ui/Reveal'
+import SplitTitle from './ui/SplitTitle'
 import Icon from './ui/Icons'
-import ProjectArt from './ProjectArt'
 import { useSmoothScroll } from './ui/scrollContext'
+import { PROJECTS, FILTERS } from '../data/projects'
 import './Projects.css'
 
 const EASE = [0.22, 1, 0.36, 1]
+const LABELS = { all: 'all', ecommerce: 'ecommerce', education: 'education', fashion: 'fashion', food: 'food', other: 'other' }
+
+function ProjectMedia({ project, position, onOpen, label, viewLabel, detailsLabel }) {
+  // Observe an unclipped wrapper — a fully clipped target is invisible to
+  // IntersectionObserver, so the reveal would never start.
+  const ref = useRef(null)
+  const inView = useInView(ref, { amount: 0.2, once: true })
+  const reduce = useReducedMotion()
+
+  return (
+    <div ref={ref} className="work-card__media-wrap">
+      <motion.div
+        className="work-card__mask"
+        initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }}
+        animate={inView ? { clipPath: 'inset(0 0 0% 0)' } : undefined}
+        transition={{ duration: 1.05, delay: (position % 3) * 0.08, ease: EASE }}
+      >
+        <button type="button" className="work-card__media glass glass--medium glass--interactive" onClick={onOpen} aria-label={`${detailsLabel}: ${label}`}>
+          <img
+            src={project.image}
+            alt={`${label} — ${viewLabel}`}
+            loading={position < 2 ? 'eager' : 'lazy'}
+            width="1440"
+            height="900"
+          />
+          <span className="work-card__ghost mono" aria-hidden="true">0{project.index + 1}</span>
+          <span className="work-card__media-overlay" aria-hidden="true">
+            <span className="work-card__media-action">
+              {detailsLabel} <Icon name="arrow-up-right" size={16} />
+            </span>
+          </span>
+          <span className="work-card__index mono">0{project.index + 1} / 07</span>
+        </button>
+      </motion.div>
+    </div>
+  )
+}
 
 export default function Projects() {
   const { t } = useTranslation()
-  const [selectedIndex, setSelectedIndex] = useState(null)
+  const reduce = useReducedMotion()
+  const [filter, setFilter] = useState('all')
+  const [selectedId, setSelectedId] = useState(null)
   const closeRef = useRef(null)
-  const { scrollTo, stop, start } = useSmoothScroll()
-  const projects = t('projects.items', { returnObjects: true }) || []
-  const selected = selectedIndex === null ? null : projects[selectedIndex]
+  const { stop, start } = useSmoothScroll()
 
-  const artLabels = useMemo(() => ({
-    balance: t('projects.art.balance'),
-    performance: t('projects.art.performance'),
-    atlas: t('projects.art.atlas'),
-    pulse: t('projects.art.pulse'),
-    slogan: t('nav.slogan'),
-  }), [t])
+  const items = t('work.items', { returnObjects: true }) || []
+  const visible = PROJECTS
+    .map((project, index) => ({ ...project, info: items[index], index }))
+    .filter((project) => filter === 'all' || project.filters.includes(filter))
+  const selected = selectedId ? PROJECTS.find((project) => project.id === selectedId) : null
+  const selectedInfo = selected ? items[PROJECTS.indexOf(selected)] : null
 
   useEffect(() => {
-    if (selectedIndex === null) return undefined
+    if (!selectedId) return undefined
     const previous = document.activeElement
     closeRef.current?.focus()
     document.body.style.overflow = 'hidden'
     stop()
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setSelectedIndex(null)
+      if (event.key === 'Escape') setSelectedId(null)
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
@@ -41,14 +78,7 @@ export default function Projects() {
       start()
       if (previous instanceof HTMLElement) previous.focus()
     }
-  }, [selectedIndex, stop, start])
-
-  const goToContact = useCallback((event) => {
-    event.preventDefault()
-    setSelectedIndex(null)
-    scrollTo('#contact')
-    window.history.replaceState(null, '', '#contact')
-  }, [scrollTo])
+  }, [selectedId, stop, start])
 
   return (
     <section id="projects" className="section projects">
@@ -56,65 +86,90 @@ export default function Projects() {
       <div className="container">
         <div className="projects__head">
           <div>
-            <Reveal><span className="eyebrow">{t('projects.eyebrow')}</span></Reveal>
+            <Reveal><span className="eyebrow">{t('work.eyebrow')}</span></Reveal>
             <Reveal delay={0.08}>
-              <h2 className="section-title">{t('projects.title1')} <span className="accent">{t('projects.title2')}</span></h2>
+              <h2 className="section-title">{t('work.title1')} <span className="accent">{t('work.title2')}</span></h2>
             </Reveal>
           </div>
           <Reveal delay={0.14}>
-            <p className="lead">{t('projects.description')}</p>
+            <p className="lead">{t('work.description')}</p>
           </Reveal>
         </div>
 
-        <Stagger className="projects__grid" stagger={0.1}>
-          {projects.map((project, index) => (
-            <StaggerItem
-              key={project.title}
-              className={`project-card ${index % 2 === 1 ? 'project-card--offset' : ''} ${index === 0 || index === 3 ? 'project-card--wide' : 'project-card--narrow'}`}
+        <Reveal className="work-filters" y={16} role="group" aria-label={t('work.filterLabel')}>
+          {FILTERS.map((key) => (
+            <button
+              key={key}
+              type="button"
+              className={`work-filter glass glass--soft glass--pill glass--interactive ${filter === key ? 'is-active' : ''}`}
+              onClick={() => setFilter(key)}
+              aria-pressed={filter === key}
             >
-              <button
-                type="button"
-                className="project-card__button"
-                onClick={() => setSelectedIndex(index)}
-                aria-label={`${t('projects.view')}: ${project.title}`}
-              >
-                <span className="project-card__art">
-                  <ProjectArt variant={['nexus', 'orbit', 'atlas', 'pulse'][index]} labels={artLabels} />
-                  <span className="project-card__art-overlay">
-                    <span className="project-card__view">
-                      {t('projects.view')} <Icon name="arrow-up-right" size={16} />
-                    </span>
-                  </span>
-                  <span className="project-card__index mono">0{index + 1} / 04</span>
-                </span>
-                <span className="project-card__info">
-                  <span className="project-card__details">
-                    <span className="project-card__category mono">{project.category}</span>
-                    <span className="project-card__title">{project.title}</span>
-                    <span className="project-card__description">{project.description}</span>
-                  </span>
-                  <span className="project-card__tags">
-                    {project.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
-                  </span>
-                </span>
-              </button>
-            </StaggerItem>
+              {filter === key && !reduce && (
+                <motion.span layoutId="work-filter-active" className="work-filter__active" transition={{ duration: 0.4, ease: EASE }} />
+              )}
+              <span className="work-filter__label">{t(`work.filters.${LABELS[key]}`)}</span>
+            </button>
           ))}
-        </Stagger>
+        </Reveal>
+
+        <motion.div className="work-grid" layout>
+          <AnimatePresence mode="popLayout">
+            {visible.map((project, position) => (
+              <motion.article
+                layout
+                key={project.id}
+                className={`work-card work-card--${project.size}`}
+                initial={reduce ? false : { opacity: 0, y: 34 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.55, delay: reduce ? 0 : position * 0.045, ease: EASE }}
+              >
+                <ProjectMedia
+                  project={project}
+                  position={position}
+                  onOpen={() => setSelectedId(project.id)}
+                  label={project.info.name}
+                  viewLabel={t('work.view')}
+                  detailsLabel={t('work.details')}
+                />
+                <div className="work-card__body">
+                  <span className="work-card__category mono">{project.info.category}</span>
+                  <h3 className="work-card__title"><SplitTitle text={project.info.name} delay={0.08} /></h3>
+                  <p className="work-card__description">{project.info.description}</p>
+                  <div className="work-card__tags">
+                    {project.info.features.slice(0, 3).map((feature) => (
+                      <span className="tag" key={feature}>{feature}</span>
+                    ))}
+                  </div>
+                  <a
+                    className="btn btn--ghost btn--small work-card__live"
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{t('work.view')}</span>
+                    <Icon name="external" size={15} className="btn__arrow" />
+                  </a>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
 
       <AnimatePresence>
-        {selected && (
+        {selected && selectedInfo && (
           <motion.div
             className="project-modal"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            onClick={() => setSelectedIndex(null)}
+            onClick={() => setSelectedId(null)}
           >
             <motion.div
-              className="project-modal__panel"
+              className="project-modal__panel glass glass--strong glass--lg"
               role="dialog"
               aria-modal="true"
               aria-labelledby="project-modal-title"
@@ -127,26 +182,35 @@ export default function Projects() {
               <button
                 ref={closeRef}
                 type="button"
-                className="project-modal__close"
+                className="project-modal__close glass glass--soft glass--pill glass--interactive"
                 aria-label={t('common.close')}
-                onClick={() => setSelectedIndex(null)}
+                onClick={() => setSelectedId(null)}
               >
                 <Icon name="close" size={20} />
               </button>
               <div className="project-modal__art">
-                <ProjectArt variant={['nexus', 'orbit', 'atlas', 'pulse'][selectedIndex]} labels={artLabels} />
+                <motion.div
+                  className="project-modal__art-inner"
+                  initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)', scale: 1.08 }}
+                  animate={{ clipPath: 'inset(0 0 0% 0)', scale: 1 }}
+                  transition={{ duration: 0.9, delay: 0.12, ease: EASE }}
+                >
+                  <img src={selected.image} alt={`${selectedInfo.name} — ${t('work.view')}`} />
+                </motion.div>
               </div>
               <div className="project-modal__content">
-                <span className="eyebrow">{selected.category}</span>
-                <h3 id="project-modal-title">{selected.title}</h3>
-                <p>{selected.description}</p>
-                <div className="project-modal__tags">
-                  {selected.tags.map((tag) => <span className="tag tag--green" key={tag}>{tag}</span>)}
-                </div>
-                <p className="project-modal__disclaimer">{t('projects.disclaimer')}</p>
-                <a href="#contact" className="btn btn--primary btn--small" onClick={goToContact}>
-                  <span>{t('projects.similar')}</span>
-                  <Icon name="arrow-up-right" size={15} className="btn__arrow" />
+                <span className="eyebrow">{selectedInfo.category}</span>
+                <h3 id="project-modal-title">{selectedInfo.name}</h3>
+                <p>{selectedInfo.description}</p>
+                <h4 className="project-modal__features-title">{t('work.features')}</h4>
+                <ul className="project-modal__features">
+                  {selectedInfo.features.map((feature) => (
+                    <li key={feature}><Icon name="check" size={15} /> {feature}</li>
+                  ))}
+                </ul>
+                <a className="btn btn--primary btn--small" href={selected.url} target="_blank" rel="noopener noreferrer">
+                  <span>{t('work.visit')}</span>
+                  <Icon name="external" size={15} className="btn__arrow" />
                 </a>
               </div>
             </motion.div>

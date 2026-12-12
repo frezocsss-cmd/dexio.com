@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
+import { useTheme } from '../theme/ThemeContext'
 
 const GREEN = '#6BFF00'
 
@@ -45,7 +46,9 @@ function buildShapes() {
   })
 }
 
-function BrandSymbol({ mouseRef, reduce }) {
+function BrandSymbol({ mouseRef, reduce, lowPower = false }) {
+  const { theme } = useTheme()
+  const markColor = theme === 'light' ? '#2eb80f' : GREEN
   const group = useRef(null)
   const orbit = useRef(null)
   const shapes = useMemo(() => buildShapes(), [])
@@ -74,10 +77,10 @@ function BrandSymbol({ mouseRef, reduce }) {
             args={[shape, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.022, bevelSize: 0.022, bevelSegments: 2, curveSegments: 1 }]}
           />
           <meshStandardMaterial
-            color={GREEN}
+            color={markColor}
             metalness={0.55}
             roughness={0.28}
-            emissive={GREEN}
+            emissive={markColor}
             emissiveIntensity={0.45}
             flatShading
           />
@@ -89,12 +92,12 @@ function BrandSymbol({ mouseRef, reduce }) {
         <meshBasicMaterial color={GREEN} transparent opacity={0.3} />
       </mesh>
 
-      {SHARDS.map((shard, index) => (
+      {(lowPower ? SHARDS.slice(0, 3) : SHARDS).map((shard, index) => (
         <Float
           key={index}
           speed={reduce ? 0 : shard.speed}
-          rotationIntensity={reduce ? 0 : 0.8}
-          floatIntensity={reduce ? 0 : 0.9}
+          rotationIntensity={reduce ? 0 : lowPower ? 0.35 : 0.8}
+          floatIntensity={reduce ? 0 : lowPower ? 0.4 : 0.9}
           floatingRange={[-0.12, 0.12]}
         >
           <mesh position={shard.position} rotation={[index * 0.7, index * 1.1, 0]}>
@@ -114,24 +117,33 @@ function BrandSymbol({ mouseRef, reduce }) {
   )
 }
 
-function Scene({ mouseRef, reduce }) {
+function Scene({ mouseRef, reduce, lowPower }) {
+  const keyLight = useRef(null)
+
+  useFrame(() => {
+    if (!keyLight.current) return
+    const mouse = mouseRef.current
+    keyLight.current.position.x = 4 + (reduce ? 0 : mouse.x * 1.6)
+    keyLight.current.position.y = 1 - (reduce ? 0 : mouse.y * 1.2)
+  })
+
   return (
     <>
       <ambientLight intensity={0.35} />
       <directionalLight position={[-4, 5, 6]} intensity={1.4} color="#ffffff" />
-      <pointLight position={[4, 1, 3]} intensity={16} distance={14} decay={2} color={GREEN} />
+      <pointLight ref={keyLight} position={[4, 1, 3]} intensity={16} distance={14} decay={2} color={GREEN} />
       <pointLight position={[-3, -4, 2]} intensity={8} distance={12} decay={2} color="#9cff77" />
-      <BrandSymbol mouseRef={mouseRef} reduce={reduce} />
+      <BrandSymbol mouseRef={mouseRef} reduce={reduce} lowPower={lowPower} />
     </>
   )
 }
 
-export default function HeroScene({ mouseRef, active = true, reduce = false, onReady }) {
+export default function HeroScene({ mouseRef, active = true, reduce = false, lowPower = false, onReady }) {
   return (
     <Canvas
       className="hero-canvas"
       camera={{ position: [0, 0, 7.4], fov: 38 }}
-      dpr={[1, 1.75]}
+      dpr={lowPower ? [1, 1.25] : [1, 1.75]}
       frameloop={reduce ? 'demand' : active ? 'always' : 'never'}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {
@@ -140,7 +152,7 @@ export default function HeroScene({ mouseRef, active = true, reduce = false, onR
         onReady?.()
       }}
     >
-      <Scene mouseRef={mouseRef} reduce={reduce} />
+      <Scene mouseRef={mouseRef} reduce={reduce} lowPower={lowPower} />
     </Canvas>
   )
 }

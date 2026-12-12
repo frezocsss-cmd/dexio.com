@@ -1,0 +1,193 @@
+/* =========================================================
+   DEXIO — iOS 26 Liquid Glass design system
+   Reusable translucent material: layered tint, specular sheen,
+   luminous edges, inner highlights and ambient depth.
+   ========================================================= */
+
+:root {
+  --glass-blur: 26px;
+  --glass-blur-strong: 38px;
+  --glass-blur-soft: 16px;
+  --glass-sat: 170%;
+
+  --glass-radius: 26px;
+  --glass-radius-lg: 36px;
+  --glass-pill: 999px;
+
+  --glass-tint: rgba(24, 33, 24, 0.5);
+  --glass-tint-strong: rgba(14, 22, 14, 0.72);
+  --glass-tint-soft: rgba(255, 255, 255, 0.055);
+
+  --glass-edge: rgba(255, 255, 255, 0.18);
+  --glass-edge-strong: rgba(255, 255, 255, 0.3);
+  --glass-inner: rgba(255, 255, 255, 0.2);
+
+  --glass-sheen: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    rgba(57, 255, 20, 0.05) 100%
+  );
+  --glass-specular: radial-gradient(130% 90% at 10% -20%, rgba(255, 255, 255, 0.2), transparent 60%);
+
+  --glass-shadow: 0 22px 60px -26px rgba(0, 0, 0, 0.9), 0 4px 12px -6px rgba(0, 0, 0, 0.55);
+  --glass-glow: 0 0 34px -12px rgba(57, 255, 20, 0.45);
+}
+
+:root[data-theme='light'] {
+  --glass-tint: rgba(255, 255, 255, 0.55);
+  --glass-tint-strong: rgba(255, 255, 255, 0.76);
+  --glass-tint-soft: rgba(255, 255, 255, 0.46);
+
+  --glass-edge: rgba(255, 255, 255, 0.95);
+  --glass-edge-strong: rgba(255, 255, 255, 1);
+  --glass-inner: rgba(255, 255, 255, 0.95);
+
+  --glass-sheen: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    rgba(29, 143, 9, 0.06) 100%
+  );
+  --glass-specular: radial-gradient(130% 90% at 10% -20%, rgba(255, 255, 255, 0.85), transparent 60%);
+
+  --glass-shadow: 0 20px 50px -24px rgba(18, 40, 18, 0.22), 0 3px 10px -5px rgba(18, 40, 18, 0.09);
+}
+
+/* ---------- Core material ---------- */
+
+.glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--glass-radius);
+  background: var(--glass-specular), var(--glass-sheen), var(--glass-tint);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.05);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inner),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    var(--glass-shadow);
+}
+
+.glass--medium {
+  background: var(--glass-specular), var(--glass-sheen), var(--glass-tint);
+}
+
+.glass--strong {
+  background: var(--glass-specular), var(--glass-sheen), var(--glass-tint-strong);
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-sat)) brightness(1.06);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(var(--glass-sat)) brightness(1.06);
+  border-color: var(--glass-edge-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inner),
+    inset 0 0 44px -20px rgba(57, 255, 20, 0.22),
+    var(--glass-shadow),
+    var(--glass-glow);
+}
+
+.glass--soft {
+  background: var(--glass-specular), var(--glass-sheen), var(--glass-tint-soft);
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur-soft)) saturate(140%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- Shapes ---------- */
+
+.glass--pill {
+  border-radius: var(--glass-pill);
+}
+
+.glass--lg {
+  border-radius: var(--glass-radius-lg);
+}
+
+.glass--flat {
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+/* ---------- Natural glass interaction ---------- */
+
+.glass--interactive {
+  transition:
+    transform 0.45s var(--ease),
+    border-color 0.45s var(--ease),
+    box-shadow 0.45s var(--ease),
+    background 0.45s var(--ease);
+}
+
+.glass--interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-edge-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 0 34px -16px rgba(57, 255, 20, 0.26),
+    0 30px 70px -28px rgba(0, 0, 0, 0.85),
+    var(--glass-glow);
+}
+
+.glass--interactive:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.glass-divider {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--glass-edge), transparent);
+}
+
+.glass-segment {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--glass-pill);
+  background: var(--glass-specular), var(--glass-tint-soft);
+  -webkit-backdrop-filter: blur(var(--glass-blur-soft)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur-soft)) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--glass-inner);
+}
+
+.glass-segment__option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  transition: color 0.3s var(--ease);
+}
+
+/* Light theme: a faint graphite edge keeps glass controls legible on white. */
+:root[data-theme='light'] .field input,
+:root[data-theme='light'] .field select,
+:root[data-theme='light'] .field textarea,
+:root[data-theme='light'] .work-filter,
+:root[data-theme='light'] .nav-toggle,
+:root[data-theme='light'] .service-row__icon,
+:root[data-theme='light'] .why__item-icon,
+:root[data-theme='light'] .process-step__icon,
+:root[data-theme='light'] .contact__detail-icon,
+:root[data-theme='light'] .footer__socials a,
+:root[data-theme='light'] .footer__to-top-icon {
+  border-color: rgba(17, 21, 17, 0.14);
+}
+
+:root[data-theme='light'] .field input,
+:root[data-theme='light'] .field select,
+:root[data-theme='light'] .field textarea {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass--interactive,
+  .glass--interactive:hover,
+  .glass--interactive:active {
+    transform: none;
+    transition: none;
+  }
+}

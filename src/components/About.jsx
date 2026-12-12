@@ -1,8 +1,11 @@
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Reveal, Stagger, StaggerItem } from './ui/Reveal'
 import MagneticButton from './ui/MagneticButton'
 import Icon from './ui/Icons'
 import { useSmoothScroll } from './ui/scrollContext'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { DexioMark } from './ui/Logo'
 import './About.css'
 
@@ -11,6 +14,11 @@ const CAPABILITY_ICONS = ['spark', 'pen', 'layers', 'target']
 export default function About() {
   const { t } = useTranslation()
   const { scrollTo } = useSmoothScroll()
+  const frameRef = useRef(null)
+  const reduce = useReducedMotion()
+  const fine = useMediaQuery('(hover: hover) and (pointer: fine) and (min-width: 900px)')
+  const { scrollYProgress } = useScroll({ target: frameRef, offset: ['start end', 'end start'] })
+  const visualY = useTransform(scrollYProgress, [0, 1], [36, -36])
 
   const go = (event) => {
     event.preventDefault()
@@ -48,30 +56,36 @@ export default function About() {
           </div>
 
           <Reveal className="about__visual" delay={0.1} x={30}>
-            <div className="about__visual-frame">
-              <div className="about__orb about__orb--one" />
-              <div className="about__orb about__orb--two" />
-              <div className="about__orb about__orb--three" />
-              <div className="about__scan" />
-              <div className="about__cube">
-                <span className="about__face about__face--front" />
-                <span className="about__face about__face--back" />
-                <span className="about__face about__face--left" />
-                <span className="about__face about__face--right" />
-                <span className="about__face about__face--top" />
-                <span className="about__face about__face--bottom" />
+            <motion.div
+              ref={frameRef}
+              className="about__visual-parallax"
+              style={fine && !reduce ? { y: visualY } : undefined}
+            >
+              <div className="about__visual-frame glass glass--lg">
+                <div className="about__orb about__orb--one" />
+                <div className="about__orb about__orb--two" />
+                <div className="about__orb about__orb--three" />
+                <div className="about__scan" />
+                <div className="about__cube">
+                  <span className="about__face about__face--front" />
+                  <span className="about__face about__face--back" />
+                  <span className="about__face about__face--left" />
+                  <span className="about__face about__face--right" />
+                  <span className="about__face about__face--top" />
+                  <span className="about__face about__face--bottom" />
+                </div>
+                <div className="about__core glass glass--strong glass--pill"><DexioMark size={46} /></div>
+                <span className="about__coord about__coord--tl mono">SYS / 0X39</span>
+                <span className="about__coord about__coord--br mono">RENDER / LIVE</span>
+                <div className="about__crosshair" aria-hidden="true" />
               </div>
-              <div className="about__core"><DexioMark size={46} /></div>
-              <span className="about__coord about__coord--tl mono">SYS / 0X39</span>
-              <span className="about__coord about__coord--br mono">RENDER / LIVE</span>
-              <div className="about__crosshair" aria-hidden="true" />
-            </div>
+            </motion.div>
           </Reveal>
         </div>
 
         <Stagger className="about__capabilities" stagger={0.1}>
           {(t('about.capabilities', { returnObjects: true }) || []).map((item, index) => (
-            <StaggerItem className="capability" key={item.title}>
+            <StaggerItem className="capability glass glass--soft glass--interactive" key={item.title}>
               <div className="capability__top">
                 <span className="capability__num mono">0{index + 1}</span>
                 <Icon name={CAPABILITY_ICONS[index]} size={22} className="capability__icon" />

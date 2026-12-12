@@ -5,6 +5,7 @@ import Logo from './ui/Logo'
 import MagneticButton from './ui/MagneticButton'
 import Icon from './ui/Icons'
 import LanguageSwitcher from './ui/LanguageSwitcher'
+import ThemeToggle from './ui/ThemeToggle'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useSmoothScroll } from './ui/scrollContext'
 import { NAV_LINKS, NAV_IDS } from '../data/navigation'
@@ -75,7 +76,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar__inner container">
         <motion.div
-          className={`nav-shell ${scrolled ? 'is-scrolled' : ''}`}
+          className={`nav-shell glass glass--strong glass--pill ${scrolled ? 'is-scrolled' : ''}`}
           initial={{ y: -80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
@@ -94,7 +95,7 @@ export default function Navbar() {
               <a
                 key={id}
                 href={`#${id}`}
-                className={`nav-link ${active === id ? 'is-active' : ''}`}
+                className={`nav-link glass glass--soft glass--pill ${active === id ? 'is-active' : ''}`}
                 aria-current={active === id ? 'page' : undefined}
                 onClick={(e) => goTo(e, id)}
               >
@@ -107,6 +108,7 @@ export default function Navbar() {
           </nav>
 
           <div className="navbar__actions">
+            <ThemeToggle className="navbar__theme" />
             <LanguageSwitcher className="navbar__lang" />
             <MagneticButton strength={0.2}>
               <a href="#contact" className="btn btn--primary btn--small navbar__cta" onClick={(e) => goTo(e, 'contact')}>
@@ -134,7 +136,7 @@ export default function Navbar() {
         {open && (
           <motion.div
             id="mobile-menu"
-            className="mobile-menu"
+            className="mobile-menu glass glass--strong"
             initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
             animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
             exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
@@ -147,7 +149,7 @@ export default function Navbar() {
                   key={id}
                   ref={index === 0 ? firstLinkRef : undefined}
                   href={`#${id}`}
-                  className="mobile-menu__link"
+                  className="mobile-menu__link glass glass--soft glass--pill"
                   onClick={(e) => goTo(e, id)}
                   initial={{ opacity: 0, x: -28 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -163,6 +165,7 @@ export default function Navbar() {
               <span className="eyebrow eyebrow--muted">{t('nav.slogan')}</span>
               <a href="mailto:hello@dexio.studio">hello@dexio.studio</a>
               <LanguageSwitcher className="lang-switch--menu" />
+              <ThemeToggle className="theme-toggle--menu" />
             </div>
           </motion.div>
         )}

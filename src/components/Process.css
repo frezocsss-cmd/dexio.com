@@ -15,7 +15,7 @@
   bottom: 0;
   left: 50%;
   width: 1px;
-  background: var(--line-soft);
+  background: linear-gradient(to bottom, transparent, var(--glass-edge) 12%, var(--glass-edge) 88%, transparent);
   transform: translateX(-50%);
 }
 
@@ -45,14 +45,13 @@
 
 .process-step__content {
   grid-column: 1;
-  padding-right: clamp(10px, 3vw, 40px);
+  padding: 22px 24px;
   text-align: right;
 }
 
 .process-step--right .process-step__content {
   grid-column: 3;
-  padding-right: 0;
-  padding-left: clamp(10px, 3vw, 40px);
+  padding: 22px 24px;
   text-align: left;
 }
 
@@ -61,13 +60,14 @@
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1px solid var(--line-soft);
+  border-color: var(--glass-edge);
+  border-radius: var(--glass-pill);
   color: var(--dim);
   transition: color 0.5s var(--ease), border-color 0.5s var(--ease), background 0.5s var(--ease);
 }
 
 .process-step.is-active .process-step__icon {
-  color: var(--green);
+  color: var(--green-text);
   border-color: var(--line);
   background: rgba(57, 255, 20, 0.06);
 }
@@ -77,7 +77,7 @@
   margin-top: 16px;
   font-size: 9px;
   letter-spacing: 0.2em;
-  color: var(--green);
+  color: var(--green-text);
 }
 
 .process-step h3 {
@@ -91,7 +91,7 @@
 }
 
 .process-step.is-active h3 {
-  color: var(--green);
+  color: var(--green-text);
 }
 
 .process-step p {
@@ -113,14 +113,13 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 50%;
-  background: var(--bg);
+  border-color: var(--glass-edge);
+  border-radius: var(--glass-pill);
   transition: border-color 0.5s var(--ease), box-shadow 0.5s var(--ease), transform 0.5s var(--ease);
 }
 
 .process-step.is-active .process-step__node {
-  border-color: var(--green);
+  border-color: var(--green-text);
   box-shadow: 0 0 24px rgba(57, 255, 20, 0.45);
   transform: scale(1.18);
 }

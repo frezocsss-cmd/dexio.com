@@ -1,0 +1,21 @@
+.split-title {
+  display: inline;
+}
+
+.split-title__mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  margin-right: 0.24em;
+}
+
+.split-title__mask:last-child {
+  margin-right: 0;
+}
+
+.split-title__word {
+  display: inline-block;
+  will-change: transform, opacity;
+}

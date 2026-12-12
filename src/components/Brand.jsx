@@ -38,7 +38,7 @@ export default function Brand() {
         </div>
 
         <Stagger className="brand__grid" stagger={0.1}>
-          <StaggerItem className="brand-card brand-card--primary">
+          <StaggerItem className="brand-card brand-card--primary glass glass--strong glass--lg glass--interactive">
             <span className="brand-card__index mono">A / 01</span>
             <div className="brand-card__center brand-card__center--main">
               <div className="brand__primary-glow" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function Brand() {
             </div>
           </StaggerItem>
 
-          <StaggerItem className="brand-card brand-card--icon">
+          <StaggerItem className="brand-card brand-card--icon glass glass--interactive">
             <span className="brand-card__index mono">A / 02</span>
             <div className="brand-card__center">
               <DexioMark size={112} tone="accent" />
@@ -62,7 +62,7 @@ export default function Brand() {
             </div>
           </StaggerItem>
 
-          <StaggerItem className="brand-card brand-card--mono">
+          <StaggerItem className="brand-card brand-card--mono glass glass--interactive">
             <span className="brand-card__index mono">A / 03</span>
             <div className="brand-card__center">
               <Logo tone="mono" markSize={44} />
@@ -73,7 +73,7 @@ export default function Brand() {
             </div>
           </StaggerItem>
 
-          <StaggerItem className="brand-card brand-card--palette">
+          <StaggerItem className="brand-card brand-card--palette glass glass--interactive">
             <span className="brand-card__index mono">B / 01</span>
             <div className="brand__palette-head">
               <h3>{t('brand.colour')}</h3>
@@ -94,7 +94,7 @@ export default function Brand() {
             </div>
           </StaggerItem>
 
-          <StaggerItem className="brand-card brand-card--type">
+          <StaggerItem className="brand-card brand-card--type glass glass--interactive">
             <span className="brand-card__index mono">B / 02</span>
             <div className="brand__type-head">
               <h3>{t('brand.typography')}</h3>
@@ -103,7 +103,7 @@ export default function Brand() {
             <div className="brand__type-glyph" aria-hidden="true">Aa</div>
             <div className="brand__weights">
               {WEIGHTS.map((item) => (
-                <span key={item.weight} style={{ fontWeight: item.weight }}>
+                <span key={item.weight} className="glass glass--soft glass--pill" style={{ fontWeight: item.weight }}>
                   {item.weight} <em>{t(`brand.weights.${item.key}`)}</em>
                 </span>
               ))}

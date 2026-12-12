@@ -25,11 +25,11 @@ export default function Why() {
 
         <div className="why__layout">
           <Reveal className="why__visual" x={-24}>
-            <div className="why__orbit">
+            <div className="why__orbit glass glass--lg">
               <div className="why__ring why__ring--outer" />
               <div className="why__ring why__ring--inner" />
               <div className="why__crosshair" aria-hidden="true" />
-              <div className="why__core">
+              <div className="why__core glass glass--strong glass--pill">
                 <DexioMark size={44} />
               </div>
               {principles.map((item, index) => (
@@ -51,14 +51,14 @@ export default function Why() {
               <Reveal key={item.title} delay={index * 0.06} y={20}>
                 <button
                   type="button"
-                  className={`why__item ${active === index ? 'is-active' : ''}`}
+                  className={`why__item glass glass--soft glass--interactive ${active === index ? 'is-active' : ''}`}
                   onMouseEnter={() => setActive(index)}
                   onFocus={() => setActive(index)}
                   onClick={() => setActive(index)}
                   aria-pressed={active === index}
                 >
                   <span className="why__item-num mono">0{index + 1}</span>
-                  <span className="why__item-icon"><Icon name={PRINCIPLE_ICONS[index]} size={20} /></span>
+                  <span className="why__item-icon glass glass--soft glass--pill"><Icon name={PRINCIPLE_ICONS[index]} size={20} /></span>
                   <span className="why__item-text">
                     <span className="why__item-title">{item.title}</span>
                     <span className="why__item-desc">{item.text}</span>

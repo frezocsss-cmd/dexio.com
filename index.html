@@ -8,6 +8,16 @@
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080B08" />
+    <script>
+      (function () {
+        var saved = null
+        try { saved = localStorage.getItem('dexio-theme') } catch (e) {}
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+        document.documentElement.setAttribute('data-theme', theme)
+      })()
+    </script>
     <title>DEXIO — Biz raqamli kelajakni quramiz</title>
     <meta
       name="description"
